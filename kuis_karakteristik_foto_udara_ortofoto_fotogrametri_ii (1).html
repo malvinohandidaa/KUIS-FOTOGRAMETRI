@@ -1,0 +1,1936 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ujian Fotogrametri II — Karakteristik Foto Udara & Ortofoto</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    /* Custom scrollbar untuk panel navigasi dan pembahasan */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    @keyframes pulse-border {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.5); }
+      50% { box-shadow: 0 0 0 10px rgba(220, 38, 38, 0); }
+    }
+    .cheat-alert-pulse {
+      animation: pulse-border 1.5s infinite;
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col antialiased">
+
+  <!-- ==================== LAYAR MULAI (LOBBY UJIAN) ==================== -->
+  <div id="start-screen" class="flex-1 flex items-center justify-center p-4 sm:p-6">
+    <div class="max-w-3xl w-full bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden">
+      <div class="bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 p-6 sm:p-8 text-white">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <span class="px-3 py-1 rounded-full bg-blue-500/20 border border-blue-400/30 text-blue-200 text-xs font-semibold tracking-wider uppercase">
+            Evaluasi Komprehensif • Fotogrametri II
+          </span>
+          <span class="px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-200 text-xs font-semibold">
+            Durasi: 60 Menit
+          </span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight">
+          Karakteristik Foto Udara dan Ortofoto
+        </h1>
+        <p class="mt-2 text-slate-300 text-sm sm:text-base">
+          Pengujian pemahaman menyeluruh mencakup aspek geometrik (sistem proyeksi, proses & geometri ortorektifikasi, variasi skala, relief displacement, ortofoto konvensional vs <em>true orthophoto</em>) dan aspek non-geometrik (tingkatan produk, dimensi pengamatan stereoskopis, serta fungsi utama dalam GIS).
+        </p>
+      </div>
+
+      <div class="p-6 sm:p-8 space-y-6">
+        <!-- Ringkasan Teknis Ujian -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-xs font-semibold text-slate-500 uppercase">Jumlah Soal</div>
+            <div class="text-2xl font-extrabold text-slate-900 mt-1">25 Butir</div>
+            <div class="text-xs text-slate-600 mt-0.5">Pilihan Ganda Analitis & Visual</div>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-xs font-semibold text-slate-500 uppercase">Alokasi Waktu</div>
+            <div class="text-2xl font-extrabold text-blue-700 mt-1">01:00:00</div>
+            <div class="text-xs text-slate-600 mt-0.5">Otomatis terkumpul saat habis</div>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-xs font-semibold text-slate-500 uppercase">Mode Pengawasan</div>
+            <div class="text-2xl font-extrabold text-rose-600 mt-1">Strict Lock</div>
+            <div class="text-xs text-slate-600 mt-0.5">Anti-Pindah Tab & Log Pelanggaran</div>
+          </div>
+        </div>
+
+        <!-- Identitas Peserta -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="input-nama" class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5">
+              Nama Lengkap Peserta <span class="text-rose-500">*</span>
+            </label>
+            <input type="text" id="input-nama" placeholder="Masukkan nama lengkap Anda..."
+              class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 outline-none text-sm font-medium transition" />
+          </div>
+          <div>
+            <label for="input-nim" class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5">
+              NIM / Nomor Identitas <span class="text-rose-500">*</span>
+            </label>
+            <input type="text" id="input-nim" placeholder="Contoh: 211101241300xx"
+              class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 outline-none text-sm font-medium transition" />
+          </div>
+        </div>
+
+        <!-- Aturan Integritas & Anti-Kecurangan -->
+        <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 space-y-2">
+          <div class="flex items-center gap-2 text-amber-900 font-bold text-sm">
+            <svg class="w-5 h-5 text-amber-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+            </svg>
+            <span>Ketentuan Pengawasan Integritas (Proctoring System)</span>
+          </div>
+          <ul class="text-xs text-amber-900/90 space-y-1.5 list-disc pl-5 leading-relaxed">
+            <li>Saat menekan tombol mulai, sistem akan mengaktifkan <strong>Mode Layar Penuh (Fullscreen)</strong> secara otomatis untuk menjaga fokus layar ujian.</li>
+            <li>Selama ujian belum dikumpulkan, <strong>dilarang berpindah tab, membuka aplikasi lain, mengklik notifikasi pop-up, keluar dari layar penuh, atau menyalin teks</strong>.</li>
+            <li>Setiap aktivitas meninggalkan tab atau kehilangan fokus layar akan langsung memicu <strong>Peringatan Keras</strong>, mengunci layar sementara, dan dicatat secara permanen ke dalam <strong>Log Kecurangan</strong> beserta waktu kejadian.</li>
+          </ul>
+        </div>
+
+        <div id="start-error" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold">
+          Harap isi Nama Lengkap dan NIM Anda terlebih dahulu sebelum memulai ujian.
+        </div>
+
+        <button id="btn-start-quiz" type="button"
+          class="w-full py-3.5 px-6 rounded-xl bg-blue-700 hover:bg-blue-800 active:bg-blue-900 text-white font-bold text-base shadow-lg shadow-blue-700/25 transition flex items-center justify-center gap-2 cursor-pointer">
+          <span>Mulai Ujian & Kunci Layar Penuh</span>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== LAYAR UTAMA KUIS ==================== -->
+  <div id="quiz-screen" class="hidden flex-1 flex flex-col">
+    <!-- Header Sticky -->
+    <header class="sticky top-0 z-30 bg-slate-900 text-white border-b border-slate-800 shadow-md">
+      <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-blue-600 flex items-center justify-center font-extrabold text-sm shadow">
+            F-II
+          </div>
+          <div>
+            <h2 class="text-sm sm:text-base font-bold leading-tight">Karakteristik Foto Udara & Ortofoto</h2>
+            <p id="header-participant" class="text-xs text-slate-400">Peserta: -</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-4">
+          <!-- Indikator Anti-Cheat -->
+          <button id="btn-view-cheat-log" type="button" title="Klik untuk melihat status pengawasan"
+            class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold transition cursor-pointer">
+            <span id="cheat-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span class="hidden sm:inline text-slate-300">Pelanggaran:</span>
+            <span id="cheat-count-badge" class="font-mono-code font-bold text-emerald-400">0</span>
+          </button>
+
+          <!-- Tombol Fullscreen Re-lock -->
+          <button id="btn-relock-fs" type="button" title="Kunci Layar Penuh"
+            class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-900/60 hover:bg-blue-800 border border-blue-700/60 text-blue-200 text-xs font-semibold transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
+            </svg>
+            <span>Fullscreen</span>
+          </button>
+
+          <!-- Timer 1 Jam -->
+          <div id="timer-box" class="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-slate-800 border border-slate-700">
+            <svg class="w-4 h-4 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span id="timer-display" class="font-mono-code text-sm sm:text-base font-bold text-white tracking-wider">60:00</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Konten Utama Kuis -->
+    <main class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Kolom Kiri: Area Soal (8 kolom) -->
+      <section class="lg:col-span-8 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-7 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
+          <div class="flex items-center gap-2.5">
+            <span id="q-number-badge" class="px-3.5 py-1 rounded-xl bg-blue-700 text-white font-bold text-sm">
+              Soal 1 / 25
+            </span>
+            <span id="q-topic-badge" class="px-3 py-1 rounded-xl bg-slate-100 text-slate-700 font-semibold text-xs">
+              Topik Materi
+            </span>
+          </div>
+          <label class="inline-flex items-center gap-2 cursor-pointer select-none px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 transition">
+            <input type="checkbox" id="chk-doubt" class="w-4 h-4 accent-amber-500 rounded cursor-pointer" />
+            <span class="text-xs font-bold text-amber-800">Tandai Ragu-Ragu</span>
+          </label>
+        </div>
+
+        <!-- Teks Pertanyaan -->
+        <div id="q-text" class="text-slate-900 text-base sm:text-lg font-medium leading-relaxed"></div>
+
+        <!-- Wadah Diagram Visualisasi SVG (Jika soal memiliki gambar) -->
+        <div id="q-visual-container" class="hidden rounded-2xl border border-slate-200 bg-slate-50 p-4 flex flex-col items-center">
+          <div id="q-visual-svg" class="w-full max-w-2xl flex justify-center"></div>
+          <p id="q-visual-caption" class="mt-2.5 text-xs font-semibold text-slate-600 text-center"></p>
+        </div>
+
+        <!-- Pilihan Jawaban A - E -->
+        <div id="q-options" class="space-y-3"></div>
+
+        <!-- Navigasi Bawah Soal -->
+        <div class="pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+          <button id="btn-prev" type="button"
+            class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 disabled:opacity-40 disabled:pointer-events-none text-slate-700 font-semibold text-sm flex items-center gap-1.5 transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+            </svg>
+            <span>Sebelumnya</span>
+          </button>
+
+          <button id="btn-clear-answer" type="button"
+            class="px-3.5 py-2.5 rounded-xl text-slate-500 hover:text-rose-600 hover:bg-rose-50 font-semibold text-xs transition cursor-pointer">
+            Hapus Pilihan
+          </button>
+
+          <button id="btn-next" type="button"
+            class="px-5 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-semibold text-sm flex items-center gap-1.5 shadow-sm transition cursor-pointer">
+            <span>Selanjutnya</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- Kolom Kanan: Navigasi Nomor & Submit (4 kolom) -->
+      <aside class="lg:col-span-4 space-y-4 lg:sticky lg:top-20">
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-slate-900">Navigasi Nomor Soal</h3>
+            <span id="progress-text" class="text-xs font-bold text-blue-700 bg-blue-50 px-2.5 py-1 rounded-lg">0 / 25 Terjawab</span>
+          </div>
+
+          <!-- Grid Nomor Soal -->
+          <div id="nav-grid" class="grid grid-cols-5 gap-2"></div>
+
+          <!-- Legenda Warna -->
+          <div class="pt-3 border-t border-slate-100 grid grid-cols-2 gap-2 text-xs text-slate-600">
+            <div class="flex items-center gap-2">
+              <span class="w-3.5 h-3.5 rounded bg-emerald-600 inline-block"></span>
+              <span>Terjawab</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-3.5 h-3.5 rounded bg-amber-400 inline-block"></span>
+              <span>Ragu-ragu</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-3.5 h-3.5 rounded bg-white border-2 border-blue-600 inline-block"></span>
+              <span>Sedang dibuka</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-3.5 h-3.5 rounded bg-slate-100 border border-slate-300 inline-block"></span>
+              <span>Belum dijawab</span>
+            </div>
+          </div>
+
+          <button id="btn-open-submit" type="button"
+            class="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md shadow-emerald-600/20 transition cursor-pointer">
+            Kumpulkan Jawaban Ujian
+          </button>
+        </div>
+
+        <!-- Ringkasan Log Kecurangan Real-time -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-700 uppercase tracking-wide">Catatan Pengawasan Layar</span>
+            <span id="sidebar-cheat-status" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Aman</span>
+          </div>
+          <div id="sidebar-cheat-list" class="max-h-32 overflow-y-auto space-y-1.5 text-xs text-slate-500">
+            <p class="italic">Belum ada aktivitas mencurigakan terdeteksi.</p>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- ==================== LAYAR HASIL & PEMBAHASAN LENGKAP ==================== -->
+  <div id="result-screen" class="hidden flex-1 max-w-6xl w-full mx-auto p-4 sm:p-6 space-y-6">
+    <!-- Kartu Skor & Laporan Integritas -->
+    <div class="bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden">
+      <div class="bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 p-6 sm:p-8 text-white flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div>
+          <span class="px-3 py-1 rounded-full bg-blue-500/20 border border-blue-400/30 text-blue-200 text-xs font-bold uppercase tracking-wider">
+            Hasil Evaluasi & Kunci Pembahasan
+          </span>
+          <h1 class="text-2xl sm:text-3xl font-extrabold mt-2">Karakteristik Foto Udara & Ortofoto</h1>
+          <p id="res-participant-info" class="text-slate-300 text-sm mt-1">Peserta: -</p>
+        </div>
+        <div class="flex items-center gap-4 bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-4 sm:p-5">
+          <div class="text-center px-3">
+            <div class="text-xs text-slate-300 uppercase font-semibold">Nilai Akhir</div>
+            <div id="res-score" class="text-4xl font-extrabold text-emerald-400 mt-0.5">0</div>
+          </div>
+          <div class="h-12 w-px bg-white/20"></div>
+          <div class="text-xs space-y-1 text-slate-200">
+            <div>Benar: <strong id="res-correct" class="text-emerald-300">0</strong> / 25</div>
+            <div>Salah: <strong id="res-wrong" class="text-rose-300">0</strong></div>
+            <div>Kosong: <strong id="res-empty" class="text-amber-300">0</strong></div>
+            <div>Durasi: <strong id="res-duration" class="font-mono-code">00:00</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabel Laporan Integritas / Log Kecurangan -->
+      <div class="p-6 border-b border-slate-200 bg-slate-50/70">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h2 class="text-sm font-extrabold text-slate-900 uppercase tracking-wide flex items-center gap-2">
+            <svg class="w-4 h-4 text-rose-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+            </svg>
+            <span>Laporan Integritas & Log Pelanggaran Layar</span>
+          </h2>
+          <span id="res-integrity-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">
+            0 Pelanggaran Tercatat
+          </span>
+        </div>
+        <div id="res-cheat-table-wrapper" class="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-100 text-slate-700 font-bold border-b border-slate-200">
+              <tr>
+                <th class="py-2.5 px-4">No</th>
+                <th class="py-2.5 px-4">Waktu Kejadian</th>
+                <th class="py-2.5 px-4">Pada Soal</th>
+                <th class="py-2.5 px-4">Jenis Pelanggaran Terdeteksi</th>
+              </tr>
+            </thead>
+            <tbody id="res-cheat-tbody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Filter Pembahasan -->
+      <div class="p-4 sm:px-6 bg-white flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" data-filter="all" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-blue-700 text-white cursor-pointer">
+            Semua Soal (25)
+          </button>
+          <button type="button" data-filter="wrong" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">
+            Jawaban Salah / Kosong
+          </button>
+          <button type="button" data-filter="correct" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">
+            Jawaban Benar
+          </button>
+        </div>
+        <button id="btn-restart" type="button"
+          class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition cursor-pointer">
+          Ulangi Ujian Baru
+        </button>
+      </div>
+    </div>
+
+    <!-- Daftar Kartu Pembahasan Lengkap -->
+    <div id="review-container" class="space-y-5"></div>
+  </div>
+
+  <!-- ==================== MODAL PERINGATAN KECURANGAN ==================== -->
+  <div id="cheat-modal" class="hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="max-w-md w-full bg-white rounded-2xl border-2 border-rose-600 shadow-2xl p-6 text-center space-y-4 cheat-alert-pulse">
+      <div class="w-16 h-16 rounded-full bg-rose-100 text-rose-600 mx-auto flex items-center justify-center">
+        <svg class="w-9 h-9" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+        </svg>
+      </div>
+      <div class="space-y-1">
+        <span class="px-3 py-0.5 rounded-full bg-rose-600 text-white text-[11px] font-extrabold uppercase tracking-wider">
+          Peringatan Kecurangan Terdeteksi!
+        </span>
+        <h3 class="text-xl font-extrabold text-slate-900 pt-1">Pelanggaran Fokus Layar Ujian</h3>
+      </div>
+      <p id="cheat-modal-reason" class="text-sm text-slate-700 font-medium bg-rose-50 border border-rose-200 rounded-xl p-3">
+        Anda terdeteksi meninggalkan tab layar ujian atau membuka jendela lain.
+      </p>
+      <p class="text-xs text-slate-500">
+        Aktivitas ini telah direkam otomatis ke dalam <strong>Log Kecurangan</strong> (Total Pelanggaran: <strong id="cheat-modal-count" class="text-rose-600">1</strong>). Selama ujian belum dikumpulkan, tetaplah berada di layar penuh ini.
+      </p>
+      <button id="btn-ack-cheat" type="button"
+        class="w-full py-3 px-5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm shadow-lg transition cursor-pointer">
+        Saya Mengerti & Kembali ke Layar Penuh
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL KONFIRMASI PENGUMPULAN ==================== -->
+  <div id="submit-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="max-w-md w-full bg-white rounded-2xl border border-slate-200 shadow-2xl p-6 space-y-4">
+      <h3 class="text-lg font-extrabold text-slate-900">Konfirmasi Pengumpulan Ujian</h3>
+      <p id="submit-modal-summary" class="text-sm text-slate-600 leading-relaxed">
+        Apakah Anda yakin ingin mengakhiri ujian dan mengumpulkan semua jawaban sekarang?
+      </p>
+      <div class="flex items-center justify-end gap-3 pt-2">
+        <button id="btn-cancel-submit" type="button"
+          class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-50 font-semibold text-sm cursor-pointer">
+          Batal, Periksa Lagi
+        </button>
+        <button id="btn-confirm-submit" type="button"
+          class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow cursor-pointer">
+          Ya, Kumpulkan Sekarang
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // KUMPULAN VISUALISASI DIAGRAM SVG (DISESUAIKAN PERSIS DENGAN MATERI)
+    // =========================================================================
+    const SVG_DIAGRAMS = {
+      // 1. Proyeksi Sentral vs Proyeksi Orthogonal
+      projectionTypes: `
+        <svg viewBox="0 0 640 230" class="w-full h-auto bg-white rounded-xl border border-slate-200 p-2">
+          <!-- Kiri: Proyeksi Sentral -->
+          <g transform="translate(20, 15)">
+            <text x="135" y="16" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Proyeksi Sentral (Foto Udara)</text>
+            <!-- Titik Pusat Perspektif L -->
+            <circle cx="135" cy="42" r="4.5" fill="#dc2626" />
+            <text x="145" y="45" font-size="11" font-weight="700" fill="#dc2626">Pusat Perspektif (L)</text>
+            <!-- Bidang Foto 2D -->
+            <polygon points="65,85 205,85 225,112 45,112" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8" />
+            <text x="212" y="102" font-size="10" font-weight="600" fill="#1d4ed8">Bidang Foto 2D</text>
+            <!-- Bidang Tanah 3D -->
+            <polygon points="25,175 245,175 270,205 5,205" fill="#e2e8f0" stroke="#475569" stroke-width="1.8" />
+            <text x="225" y="196" font-size="10" font-weight="600" fill="#334155">Permukaan 3D</text>
+            <!-- Sinar proyeksi memusat ke L -->
+            <line x1="135" y1="42" x2="50" y2="192" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="4,3" />
+            <line x1="135" y1="42" x2="135" y2="192" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="4,3" />
+            <line x1="135" y1="42" x2="220" y2="192" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="4,3" />
+            <!-- Titik potong pada bidang foto -->
+            <circle cx="94" cy="99" r="3" fill="#1d4ed8" />
+            <circle cx="135" cy="99" r="3" fill="#1d4ed8" />
+            <circle cx="176" cy="99" r="3" fill="#1d4ed8" />
+          </g>
+
+          <line x1="320" y1="20" x2="320" y2="215" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5,5" />
+
+          <!-- Kanan: Proyeksi Orthogonal -->
+          <g transform="translate(340, 15)">
+            <text x="140" y="16" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Proyeksi Orthogonal (Ortofoto)</text>
+            <!-- Bidang Ortofoto -->
+            <polygon points="55,75 225,75 245,105 35,105" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8" />
+            <text x="218" y="94" font-size="10" font-weight="600" fill="#15803d">Bidang Ortofoto</text>
+            <!-- Bidang Tanah / Datum -->
+            <polygon points="35,175 245,175 265,205 15,205" fill="#e2e8f0" stroke="#475569" stroke-width="1.8" />
+            <text x="220" y="196" font-size="10" font-weight="600" fill="#334155">Permukaan Tanah</text>
+            <!-- Sinar proyeksi sejajar & tegak lurus (90 deg) -->
+            <line x1="75" y1="90" x2="75" y2="192" stroke="#16a34a" stroke-width="1.6" />
+            <line x1="140" y1="90" x2="140" y2="192" stroke="#16a34a" stroke-width="1.6" />
+            <line x1="205" y1="90" x2="205" y2="192" stroke="#16a34a" stroke-width="1.6" />
+            <!-- Simbol siku-siku -->
+            <polyline points="75,182 84,182 84,192" fill="none" stroke="#15803d" stroke-width="1.2" />
+            <polyline points="140,182 149,182 149,192" fill="none" stroke="#15803d" stroke-width="1.2" />
+            <polyline points="205,182 214,182 214,192" fill="none" stroke="#15803d" stroke-width="1.2" />
+            <circle cx="75" cy="90" r="3" fill="#15803d" />
+            <circle cx="140" cy="90" r="3" fill="#15803d" />
+            <circle cx="205" cy="90" r="3" fill="#15803d" />
+          </g>
+        </svg>
+      `,
+
+      // 2. Geometri Ortorektifikasi (Camera -> Original Image -> Orthophoto -> DTM)
+      orthorectificationGeometry: `
+        <svg viewBox="0 0 600 255" class="w-full h-auto bg-white rounded-xl border border-slate-200 p-2">
+          <!-- Kamera & Original Image (Miring/Oblique) -->
+          <g transform="translate(415, 22)">
+            <polygon points="20,25 95,10 115,42 40,58" fill="#94a3b8" stroke="#334155" stroke-width="1.8" />
+            <text x="-75" y="25" font-size="12" font-weight="700" fill="#0f172a">Original Image</text>
+            <line x1="-10" y1="22" x2="22" y2="32" stroke="#0f172a" stroke-width="1.5" marker-end="url(#arrow)" />
+            <!-- Titik pusat kamera di atas -->
+            <circle cx="75" cy="8" r="3.5" fill="#dc2626" />
+            <text x="125" y="18" font-size="12" font-weight="700" fill="#0f172a">Camera</text>
+            <line x1="120" y1="15" x2="82" y2="9" stroke="#0f172a" stroke-width="1.5" />
+            <line x1="75" y1="8" x2="48" y2="48" stroke="#0f172a" stroke-width="1.3" />
+            <line x1="75" y1="8" x2="72" y2="44" stroke="#0f172a" stroke-width="1.3" />
+            <line x1="75" y1="8" x2="96" y2="39" stroke="#0f172a" stroke-width="1.3" />
+          </g>
+
+          <!-- Bidang Orthophoto Horizontal -->
+          <polygon points="150,115 470,115 510,138 115,138" fill="#e2e8f0" stroke="#475569" stroke-width="1.8" />
+          <text x="35" y="102" font-size="12" font-weight="700" fill="#0f172a">Orthophoto</text>
+          <line x1="75" y1="107" x2="122" y2="124" stroke="#0f172a" stroke-width="1.5" />
+
+          <!-- DTM (Permukaan Medan Bergelombang) -->
+          <path d="M 35,205 L 95,202 L 155,192 L 205,172 L 245,188 L 315,208 L 365,182 L 415,196 L 475,180 L 545,198 L 545,235 L 35,235 Z"
+                fill="#94a3b8" stroke="#475569" stroke-width="1.8" />
+          <text x="290" y="222" text-anchor="middle" font-size="14" font-weight="800" fill="#ffffff">DTM</text>
+
+          <!-- Sinar dari Original Image ke DTM (Miring / Collinearity) -->
+          <line x1="463" y1="70" x2="205" y2="172" stroke="#1e293b" stroke-width="1.5" />
+          <line x1="487" y1="66" x2="315" y2="208" stroke="#1e293b" stroke-width="1.5" />
+          <line x1="511" y1="61" x2="415" y2="196" stroke="#1e293b" stroke-width="1.5" />
+
+          <!-- Proyeksi Tegak Lurus dari DTM kembali ke Orthophoto -->
+          <line x1="205" y1="172" x2="205" y2="132" stroke="#dc2626" stroke-width="2" />
+          <polygon points="205,127 200,136 210,136" fill="#dc2626" />
+
+          <line x1="315" y1="208" x2="315" y2="132" stroke="#dc2626" stroke-width="2" />
+          <polygon points="315,127 310,136 320,136" fill="#dc2626" />
+
+          <line x1="415" y1="196" x2="415" y2="132" stroke="#dc2626" stroke-width="2" />
+          <polygon points="415,127 410,136 420,136" fill="#dc2626" />
+        </svg>
+      `,
+
+      // 3. 5 Tahapan Visualisasi Koreksi Elevasi & Bangunan (Grid & Balok Putih)
+      fiveStagesGrid: `
+        <svg viewBox="0 0 760 310" class="w-full h-auto bg-white rounded-xl border border-slate-200 p-2">
+          <!-- TAHAP 1: Raw Foto -->
+          <g transform="translate(15, 10)">
+            <path d="M 25,25 Q 115,15 215,28 L 195,112 Q 95,120 5,108 Z" fill="#7c8288" />
+            <!-- Grid miring & bukit menonjol -->
+            <line x1="45" y1="22" x2="28" y2="110" stroke="#ffffff" stroke-width="1.4" />
+            <line x1="90" y1="21" x2="78" y2="112" stroke="#ffffff" stroke-width="1.4" />
+            <line x1="138" y1="22" x2="132" y2="113" stroke="#ffffff" stroke-width="1.4" />
+            <line x1="182" y1="25" x2="178" y2="112" stroke="#ffffff" stroke-width="1.4" />
+            <polyline points="18,48 125,48 148,38 175,48 208,48" fill="none" stroke="#ffffff" stroke-width="1.4" />
+            <line x1="12" y1="75" x2="202" y2="75" stroke="#ffffff" stroke-width="1.4" />
+            <line x1="8" y1="98" x2="196" y2="98" stroke="#ffffff" stroke-width="1.4" />
+            <!-- Balok bangunan miring (perspektif) -->
+            <polygon points="75,78 102,55 130,55 105,78" fill="#ffffff" stroke="#475569" stroke-width="1.2" />
+            <polygon points="75,78 105,78 105,94 75,94" fill="#f1f5f9" stroke="#475569" stroke-width="1.2" />
+            <polygon points="105,78 130,55 130,70 105,94" fill="#cbd5e1" stroke="#475569" stroke-width="1.2" />
+            <text x="110" y="132" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">1. Raw Foto</text>
+          </g>
+
+          <!-- TAHAP 2: Ortho tanpa DEM -->
+          <g transform="translate(265, 10)">
+            <rect x="20" y="15" width="180" height="100" rx="14" fill="#7c8288" />
+            <!-- Grid tegak tapi masih bengkok di bukit -->
+            <line x1="55" y1="15" x2="55" y2="115" stroke="#ffffff" stroke-width="1.4" />
+            <line x1="90" y1="15" x2="90" y2="115" stroke="#ffffff" stroke-width="1.4" />
+            <polyline points="125,15 125,35 112,48 125,75 125,115" fill="none" stroke="#ffffff" stroke-width="1.4" />
+            <line x1="160" y1="15" x2="160" y2="115" stroke="#ffffff" stroke-width="1.4" />
+            <polyline points="20,45 90,45 112,38 160,48 200,48" fill="none" stroke="#ffffff" stroke-width="1.4" />
+            <line x1="20" y1="75" x2="200" y2="75" stroke="#ffffff" stroke-width="1.4" />
+            <line x1="20" y1="100" x2="200" y2="100" stroke="#ffffff" stroke-width="1.4" />
+            <!-- Bangunan masih terlihat fasadnya & bergeser -->
+            <rect x="62" y="58" width="38" height="36" fill="#ffffff" stroke="#475569" stroke-width="1.2" />
+            <polygon points="100,58 108,64 108,99 100,94" fill="#cbd5e1" stroke="#475569" stroke-width="1.2" />
+            <polygon points="62,94 100,94 108,99 70,99" fill="#e2e8f0" stroke="#475569" stroke-width="1.2" />
+            <text x="110" y="132" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">2. Ortho tanpa DEM</text>
+          </g>
+
+          <!-- TAHAP 3: Ortho + DEM (DTM) -->
+          <g transform="translate(515, 10)">
+            <rect x="20" y="15" width="180" height="100" rx="14" fill="#7c8288" />
+            <!-- Grid lurus sempurna (efek bukit hilang) -->
+            <line x1="55" y1="15" x2="55" y2="115" stroke="#ffffff" stroke-width="1.4" />
+            <line x1="90" y1="15" x2="90" y2="115" stroke="#ffffff" stroke-width="1.4" />
+            <line x1="125" y1="15" x2="125" y2="115" stroke="#ffffff" stroke-width="1.4" />
+            <line x1="160" y1="15" x2="160" y2="115" stroke="#ffffff" stroke-width="1.4" />
+            <line x1="20" y1="45" x2="200" y2="45" stroke="#ffffff" stroke-width="1.4" />
+            <line x1="20" y1="75" x2="200" y2="75" stroke="#ffffff" stroke-width="1.4" />
+            <line x1="20" y1="100" x2="200" y2="100" stroke="#ffffff" stroke-width="1.4" />
+            <!-- Fasad bangunan masih terlihat karena DTM hanya ground -->
+            <rect x="62" y="58" width="38" height="36" fill="#ffffff" stroke="#475569" stroke-width="1.2" />
+            <polygon points="100,58 108,64 108,99 100,94" fill="#cbd5e1" stroke="#475569" stroke-width="1.2" />
+            <polygon points="62,94 100,94 108,99 70,99" fill="#e2e8f0" stroke="#475569" stroke-width="1.2" />
+            <text x="110" y="132" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">3. Ortho + DEM (DTM)</text>
+          </g>
+
+          <!-- TAHAP 4: Ortho + DEM (DSM): masih ada bayangan -->
+          <g transform="translate(135, 160)">
+            <rect x="20" y="15" width="180" height="100" rx="14" fill="#7c8288" />
+            <line x1="55" y1="15" x2="55" y2="115" stroke="#ffffff" stroke-width="1.4" />
+            <line x1="90" y1="15" x2="90" y2="115" stroke="#ffffff" stroke-width="1.4" />
+            <line x1="125" y1="15" x2="125" y2="115" stroke="#ffffff" stroke-width="1.4" />
+            <line x1="160" y1="15" x2="160" y2="115" stroke="#ffffff" stroke-width="1.4" />
+            <line x1="20" y1="45" x2="200" y2="45" stroke="#ffffff" stroke-width="1.4" />
+            <line x1="20" y1="75" x2="200" y2="75" stroke="#ffffff" stroke-width="1.4" />
+            <line x1="20" y1="100" x2="200" y2="100" stroke="#ffffff" stroke-width="1.4" />
+            <!-- Bayangan bekas posisi atap -->
+            <polygon points="62,58 100,58 108,64 108,99 70,99 62,94" fill="#cbd5e1" opacity="0.85" />
+            <!-- Atap bergeser ke posisi fondasi sebenarnya -->
+            <rect x="70" y="64" width="38" height="35" fill="#ffffff" stroke="#475569" stroke-width="1.2" />
+            <text x="110" y="132" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">4. Ortho + DSM (Ada Bayangan)</text>
+          </g>
+
+          <!-- TAHAP 5: Ortho + DEM (DSM): tanpa bayangan -->
+          <g transform="translate(405, 160)">
+            <rect x="20" y="15" width="180" height="100" rx="14" fill="#7c8288" />
+            <line x1="55" y1="15" x2="55" y2="115" stroke="#ffffff" stroke-width="1.4" />
+            <line x1="90" y1="15" x2="90" y2="115" stroke="#ffffff" stroke-width="1.4" />
+            <line x1="125" y1="15" x2="125" y2="115" stroke="#ffffff" stroke-width="1.4" />
+            <line x1="160" y1="15" x2="160" y2="115" stroke="#ffffff" stroke-width="1.4" />
+            <line x1="20" y1="45" x2="200" y2="45" stroke="#ffffff" stroke-width="1.4" />
+            <line x1="20" y1="75" x2="200" y2="75" stroke="#ffffff" stroke-width="1.4" />
+            <line x1="20" y1="100" x2="200" y2="100" stroke="#ffffff" stroke-width="1.4" />
+            <!-- Atap tegak sempurna tanpa bayangan (multi-ray photogrammetry) -->
+            <rect x="70" y="64" width="38" height="35" fill="#ffffff" stroke="#475569" stroke-width="1.2" />
+            <text x="110" y="132" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">5. Ortho + DSM (Tanpa Bayangan)</text>
+          </g>
+        </svg>
+      `,
+
+      // 4. Orthographic Map vs Perspective Photo (Pohon di Lembah & Bukit)
+      scaleComparisonTree: `
+        <svg viewBox="0 0 640 310" class="w-full h-auto bg-white rounded-xl border border-slate-200 p-2">
+          <text x="320" y="18" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">Top View</text>
+          <!-- Top View Kiri (Map) -->
+          <rect x="55" y="26" width="210" height="80" fill="none" stroke="#1e293b" stroke-width="1.5" />
+          <circle cx="85" cy="46" r="9" fill="#dcfce7" stroke="#166534" stroke-width="1.3" />
+          <circle cx="235" cy="85" r="9" fill="#dcfce7" stroke="#166534" stroke-width="1.3" />
+
+          <!-- Top View Kanan (Photo) -->
+          <rect x="375" y="26" width="210" height="80" fill="none" stroke="#1e293b" stroke-width="1.5" />
+          <text x="480" y="54" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">+ Principal point</text>
+          <!-- Pohon tampak rebah radial -->
+          <ellipse cx="430" cy="44" rx="5" ry="11" transform="rotate(-20 430 44)" fill="#dcfce7" stroke="#166534" stroke-width="1.3" />
+          <ellipse cx="520" cy="86" rx="5" ry="11" transform="rotate(-35 520 86)" fill="#dcfce7" stroke="#166534" stroke-width="1.3" />
+
+          <text x="320" y="128" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">Side View</text>
+
+          <!-- Side View Kiri: Orthographic Projection -->
+          <line x1="55" y1="180" x2="265" y2="180" stroke="#1e293b" stroke-width="1.8" />
+          <!-- Terrain lembah ke bukit -->
+          <path d="M 55,268 L 115,268 Q 145,230 185,212 L 265,212" fill="none" stroke="#475569" stroke-width="2" />
+          <!-- Pohon 1 (rendah) -->
+          <line x1="85" y1="268" x2="85" y2="246" stroke="#78350f" stroke-width="2.5" />
+          <ellipse cx="85" cy="240" rx="8" ry="12" fill="#86efac" stroke="#166534" stroke-width="1.3" />
+          <!-- Pohon 2 (tinggi) -->
+          <line x1="235" y1="212" x2="235" y2="190" stroke="#78350f" stroke-width="2.5" />
+          <ellipse cx="235" cy="184" rx="8" ry="12" fill="#86efac" stroke="#166534" stroke-width="1.3" />
+          <!-- Sinar sejajar tegak lurus -->
+          <line x1="85" y1="46" x2="85" y2="228" stroke="#64748b" stroke-width="1.2" stroke-dasharray="5,4" />
+          <line x1="235" y1="85" x2="235" y2="172" stroke="#64748b" stroke-width="1.2" stroke-dasharray="5,4" />
+          <text x="160" y="286" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">(a) Map (orthographic projection)</text>
+          <text x="160" y="300" text-anchor="middle" font-size="10" fill="#475569">Constant scale • No relief displacement</text>
+
+          <!-- Side View Kanan: Perspective Projection -->
+          <circle cx="480" cy="138" r="3.5" fill="#dc2626" />
+          <text x="488" y="141" font-size="12" font-weight="800" fill="#dc2626">L</text>
+          <line x1="375" y1="180" x2="585" y2="180" stroke="#1e293b" stroke-width="1.8" />
+          <path d="M 375,268 L 435,268 Q 465,230 505,212 L 585,212" fill="none" stroke="#475569" stroke-width="2" />
+          <!-- Pohon 1 -->
+          <line x1="405" y1="268" x2="405" y2="246" stroke="#78350f" stroke-width="2.5" />
+          <ellipse cx="405" cy="240" rx="8" ry="12" fill="#86efac" stroke="#166534" stroke-width="1.3" />
+          <!-- Pohon 2 -->
+          <line x1="555" y1="212" x2="555" y2="190" stroke="#78350f" stroke-width="2.5" />
+          <ellipse cx="555" cy="184" rx="8" ry="12" fill="#86efac" stroke="#166534" stroke-width="1.3" />
+          <!-- Sinar perspektif ke L -->
+          <line x1="480" y1="138" x2="405" y2="268" stroke="#dc2626" stroke-width="1.2" />
+          <line x1="480" y1="138" x2="405" y2="230" stroke="#dc2626" stroke-width="1.2" />
+          <line x1="480" y1="138" x2="555" y2="212" stroke="#dc2626" stroke-width="1.2" />
+          <line x1="480" y1="138" x2="555" y2="174" stroke="#dc2626" stroke-width="1.2" />
+          <text x="480" y="286" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">(b) Photo (perspective projection)</text>
+          <text x="480" y="300" text-anchor="middle" font-size="10" fill="#475569">Varied scale • Relief displacement</text>
+        </svg>
+      `,
+
+      // 5. Schematic Digital Orthophoto Production Process (DEM Array -> Digital Orthophoto Array)
+      digitalOrthophotoArray: `
+        <svg viewBox="0 0 600 265" class="w-full h-auto bg-white rounded-xl border border-slate-200 p-2">
+          <!-- Grid Atas: Digital Orthophoto Array -->
+          <g transform="translate(150, 15)">
+            <polygon points="90,10 340,10 260,85 10,85" fill="#f8fafc" stroke="#1e293b" stroke-width="1.6" />
+            <!-- Garis grid -->
+            <line x1="72" y1="28" x2="322" y2="28" stroke="#94a3b8" stroke-width="1" />
+            <line x1="52" y1="47" x2="302" y2="47" stroke="#94a3b8" stroke-width="1" />
+            <line x1="31" y1="66" x2="281" y2="66" stroke="#94a3b8" stroke-width="1" />
+            <line x1="140" y1="10" x2="60" y2="85" stroke="#94a3b8" stroke-width="1" />
+            <line x1="190" y1="10" x2="110" y2="85" stroke="#94a3b8" stroke-width="1" />
+            <line x1="240" y1="10" x2="160" y2="85" stroke="#94a3b8" stroke-width="1" />
+            <line x1="290" y1="10" x2="210" y2="85" stroke="#94a3b8" stroke-width="1" />
+            <!-- Corresponding Pixel -->
+            <circle cx="82" cy="75" r="3.5" fill="#dc2626" />
+            <text x="-135" y="38" font-size="12" font-weight="700" fill="#0f172a">Corresponding</text>
+            <text x="-135" y="53" font-size="12" font-weight="700" fill="#0f172a">pixel</text>
+            <line x1="-45" y1="45" x2="76" y2="73" stroke="#0f172a" stroke-width="1.4" />
+            <text x="325" y="52" font-size="12" font-weight="700" fill="#0f172a">Digital</text>
+            <text x="325" y="67" font-size="12" font-weight="700" fill="#0f172a">orthophoto</text>
+            <text x="325" y="82" font-size="12" font-weight="700" fill="#0f172a">array</text>
+          </g>
+
+          <!-- Garis vertikal penghubung sudut -->
+          <line x1="160" y1="100" x2="160" y2="215" stroke="#64748b" stroke-width="1.2" />
+          <line x1="410" y1="100" x2="410" y2="215" stroke="#64748b" stroke-width="1.2" />
+          <line x1="490" y1="25" x2="490" y2="140" stroke="#64748b" stroke-width="1.2" />
+
+          <!-- Grid Bawah: DEM Array -->
+          <g transform="translate(150, 130)">
+            <polygon points="90,10 340,10 260,85 10,85" fill="#f1f5f9" stroke="#1e293b" stroke-width="1.6" />
+            <line x1="72" y1="28" x2="322" y2="28" stroke="#94a3b8" stroke-width="1" />
+            <line x1="52" y1="47" x2="302" y2="47" stroke="#94a3b8" stroke-width="1" />
+            <line x1="31" y1="66" x2="281" y2="66" stroke="#94a3b8" stroke-width="1" />
+            <line x1="140" y1="10" x2="60" y2="85" stroke="#94a3b8" stroke-width="1" />
+            <line x1="190" y1="10" x2="110" y2="85" stroke="#94a3b8" stroke-width="1" />
+            <line x1="240" y1="10" x2="160" y2="85" stroke="#94a3b8" stroke-width="1" />
+            <line x1="290" y1="10" x2="210" y2="85" stroke="#94a3b8" stroke-width="1" />
+            <!-- Groundel being processed -->
+            <circle cx="82" cy="75" r="3.5" fill="#2563eb" />
+            <text x="115" y="108" font-size="12" font-weight="700" fill="#0f172a">Groundel being processed</text>
+            <line x1="110" y1="104" x2="86" y2="79" stroke="#0f172a" stroke-width="1.4" />
+            <text x="315" y="72" font-size="12" font-weight="700" fill="#0f172a">DEM array</text>
+          </g>
+
+          <!-- Garis vertikal langsung dari Groundel ke Corresponding Pixel -->
+          <line x1="232" y1="205" x2="232" y2="90" stroke="#dc2626" stroke-width="1.8" />
+        </svg>
+      `,
+
+      // 6. Geometri Relief Displacement (d = r*h / H)
+      reliefDisplacement: `
+        <svg viewBox="0 0 600 295" class="w-full h-auto bg-white rounded-xl border border-slate-200 p-2">
+          <!-- Pusat Lensa L -->
+          <circle cx="290" cy="22" r="4" fill="#dc2626" />
+          <text x="300" y="25" font-size="13" font-weight="800" fill="#dc2626">L</text>
+
+          <!-- Bidang Foto -->
+          <polygon points="180,58 430,58 390,98 140,98" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6" />
+          <line x1="290" y1="58" x2="290" y2="98" stroke="#64748b" stroke-width="1" />
+          <line x1="160" y1="78" x2="410" y2="78" stroke="#64748b" stroke-width="1" />
+          <!-- Principal Point o -->
+          <circle cx="290" cy="78" r="3" fill="#0f172a" />
+          <text x="296" y="75" font-size="12" font-weight="700" fill="#0f172a">o</text>
+
+          <!-- Dimensi f dan H -->
+          <line x1="290" y1="22" x2="450" y2="22" stroke="#475569" stroke-width="1" />
+          <line x1="290" y1="78" x2="450" y2="78" stroke="#475569" stroke-width="1" />
+          <line x1="440" y1="22" x2="440" y2="78" stroke="#0f172a" stroke-width="1.3" />
+          <text x="446" y="54" font-size="12" font-weight="700" fill="#0f172a">f</text>
+
+          <line x1="290" y1="22" x2="515" y2="22" stroke="#475569" stroke-width="1" />
+          <line x1="290" y1="225" x2="515" y2="225" stroke="#475569" stroke-width="1" />
+          <line x1="505" y1="22" x2="505" y2="225" stroke="#0f172a" stroke-width="1.3" />
+          <text x="512" y="130" font-size="13" font-weight="700" fill="#0f172a">H</text>
+
+          <!-- Garis Nadir Vertikal L -> o -> P -->
+          <line x1="290" y1="22" x2="290" y2="225" stroke="#0f172a" stroke-width="1.4" stroke-dasharray="6,4" />
+
+          <!-- Bidang Datum -->
+          <line x1="65" y1="225" x2="535" y2="225" stroke="#0f172a" stroke-width="2.2" />
+          <text x="435" y="242" font-size="12" font-weight="700" fill="#0f172a">Datum</text>
+          <text x="296" y="241" font-size="12" font-weight="700" fill="#0f172a">P</text>
+
+          <!-- Titik Medan A (tinggi h di atas Datum) dan A' (proyeksi tegak di Datum) -->
+          <line x1="105" y1="190" x2="105" y2="262" stroke="#0f172a" stroke-width="2" />
+          <circle cx="105" cy="190" r="3.5" fill="#dc2626" />
+          <text x="88" y="192" font-size="12" font-weight="700" fill="#dc2626">A</text>
+          <circle cx="105" cy="262" r="3.5" fill="#2563eb" />
+          <text x="85" y="268" font-size="12" font-weight="700" fill="#2563eb">A'</text>
+          <text x="64" y="232" font-size="12" font-weight="700" fill="#0f172a">h_A</text>
+
+          <!-- Jarak radial di tanah R -->
+          <line x1="105" y1="274" x2="290" y2="240" stroke="#475569" stroke-width="1.3" />
+          <text x="195" y="272" font-size="12" font-weight="700" fill="#0f172a">R</text>
+
+          <!-- Sinar L -> A (memotong foto di a) -->
+          <line x1="290" y1="22" x2="105" y2="190" stroke="#dc2626" stroke-width="1.6" />
+          <circle cx="229" cy="78" r="3.2" fill="#dc2626" />
+          <text x="216" y="88" font-size="12" font-weight="700" fill="#dc2626">a</text>
+
+          <!-- Sinar L -> A' (memotong foto di a') -->
+          <line x1="290" y1="22" x2="105" y2="262" stroke="#2563eb" stroke-width="1.4" stroke-dasharray="5,3" />
+          <circle cx="247" cy="78" r="3.2" fill="#2563eb" />
+          <text x="249" y="90" font-size="12" font-weight="700" fill="#2563eb">a'</text>
+
+          <!-- Label r, r', dan d pada bidang foto -->
+          <text x="256" y="50" font-size="12" font-weight="700" fill="#0f172a">r</text>
+          <text x="268" y="65" font-size="11" font-weight="700" fill="#2563eb">r'</text>
+          <text x="234" y="65" font-size="12" font-weight="800" fill="#dc2626">d</text>
+        </svg>
+      `,
+
+      // 7. Ortofoto Konvensional (Occlusion / Building Lean) vs True Orthophoto (Multi-ray)
+      trueOrthoComparison: `
+        <svg viewBox="0 0 640 275" class="w-full h-auto bg-white rounded-xl border border-slate-200 p-2">
+          <!-- ATAS: Ortofoto Konvensional (1 Kamera + DTM) -->
+          <g transform="translate(20, 10)">
+            <text x="300" y="14" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Ortofoto Konvensional (DTM — Terjadi Building Lean & Occlusion)</text>
+            <!-- Kamera tunggal -->
+            <polygon points="225,22 265,22 245,46" fill="none" stroke="#1e293b" stroke-width="1.6" />
+            <!-- Garis bidang pandang -->
+            <line x1="245" y1="46" x2="120" y2="102" stroke="#475569" stroke-width="1.2" />
+            <line x1="245" y1="46" x2="430" y2="102" stroke="#475569" stroke-width="1.2" />
+            <!-- Sinar terhalang atap gedung -->
+            <line x1="245" y1="46" x2="178" y2="100" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="4,3" />
+            <line x1="245" y1="46" x2="195" y2="98" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="4,3" />
+            <!-- Gedung -->
+            <rect x="195" y="72" width="24" height="27" fill="#ffffff" stroke="#1e293b" stroke-width="1.5" />
+            <!-- Permukaan DEM -->
+            <path d="M 80,104 Q 180,96 260,100 Q 330,86 410,98 L 510,98" fill="none" stroke="#1e293b" stroke-width="1.8" />
+            <text x="515" y="92" font-size="10" font-weight="700" fill="#334155">DEM (DTM)</text>
+            <!-- Orthophoto pixels -->
+            <line x1="80" y1="115" x2="510" y2="115" stroke="#475569" stroke-width="1.5" stroke-dasharray="5,4" />
+            <text x="515" y="119" font-size="10" font-weight="700" fill="#334155">Orthophoto pixels</text>
+            <!-- Area tersembunyi (Occlusion) -->
+            <line x1="178" y1="108" x2="195" y2="108" stroke="#dc2626" stroke-width="2.5" />
+            <text x="195" y="128" font-size="10" font-weight="700" fill="#dc2626">Ground hidden by building displacement (Occlusion)</text>
+          </g>
+
+          <line x1="20" y1="146" x2="620" y2="146" stroke="#cbd5e1" stroke-width="1.5" />
+
+          <!-- BAWAH: True Orthophoto (Multi-ray Photogrammetry + DSM) -->
+          <g transform="translate(20, 152)">
+            <text x="300" y="14" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">True Orthophoto (DSM + Overlay Tinggi 80–90% / Multi-Ray Photogrammetry)</text>
+            <!-- 3 Kamera multi-ray -->
+            <polygon points="165,22 205,22 185,46" fill="none" stroke="#16a34a" stroke-width="1.6" />
+            <polygon points="275,22 315,22 295,46" fill="none" stroke="#16a34a" stroke-width="1.6" />
+            <polygon points="385,22 425,22 405,46" fill="none" stroke="#16a34a" stroke-width="1.6" />
+            <!-- Bidang pandang overlap tinggi -->
+            <line x1="185" y1="46" x2="80" y2="100" stroke="#94a3b8" stroke-width="1" />
+            <line x1="185" y1="46" x2="290" y2="100" stroke="#94a3b8" stroke-width="1" />
+            <line x1="295" y1="46" x2="180" y2="100" stroke="#94a3b8" stroke-width="1" />
+            <line x1="295" y1="46" x2="410" y2="100" stroke="#94a3b8" stroke-width="1" />
+            <line x1="405" y1="46" x2="295" y2="100" stroke="#94a3b8" stroke-width="1" />
+            <line x1="405" y1="46" x2="510" y2="100" stroke="#94a3b8" stroke-width="1" />
+            <!-- Sinar tegak tanpa terhalang ke titik b dan a -->
+            <line x1="185" y1="46" x2="178" y2="100" stroke="#16a34a" stroke-width="1.8" stroke-dasharray="4,3" />
+            <line x1="405" y1="46" x2="365" y2="89" stroke="#16a34a" stroke-width="1.8" stroke-dasharray="4,3" />
+            <!-- Gedung -->
+            <rect x="195" y="72" width="24" height="27" fill="#ffffff" stroke="#1e293b" stroke-width="1.5" />
+            <!-- Permukaan -->
+            <path d="M 80,104 Q 180,96 260,100 Q 330,86 410,98 L 510,98" fill="none" stroke="#1e293b" stroke-width="1.8" />
+            <circle cx="178" cy="100" r="3" fill="#16a34a" />
+            <circle cx="365" cy="89" r="3" fill="#16a34a" />
+            <!-- Orthophoto pixels -->
+            <line x1="80" y1="114" x2="510" y2="114" stroke="#475569" stroke-width="1.5" stroke-dasharray="5,4" />
+            <text x="175" y="125" font-size="11" font-weight="700" fill="#15803d">b (terlihat jelas)</text>
+            <text x="362" y="125" font-size="11" font-weight="700" fill="#15803d">a</text>
+          </g>
+        </svg>
+      `,
+
+      // 8. Digital Orthophoto Production Process (Backward Projection)
+      backwardProjection: `
+        <svg viewBox="0 0 600 285" class="w-full h-auto bg-white rounded-xl border border-slate-200 p-2">
+          <!-- Digital Photograph di atas -->
+          <g transform="translate(155, 18)">
+            <circle cx="105" cy="10" r="3.5" fill="#dc2626" />
+            <text x="113" y="14" font-size="12" font-weight="800" fill="#dc2626">L</text>
+            <polygon points="55,35 195,35 160,72 20,72" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6" />
+            <line x1="105" y1="35" x2="105" y2="72" stroke="#64748b" stroke-width="1" />
+            <line x1="38" y1="53" x2="178" y2="53" stroke="#64748b" stroke-width="1" />
+            <text x="182" y="56" font-size="11" font-weight="700" fill="#0f172a">x</text>
+            <text x="108" y="32" font-size="11" font-weight="700" fill="#0f172a">y</text>
+            <text x="-75" y="35" font-size="12" font-weight="700" fill="#0f172a">Digital</text>
+            <text x="-75" y="50" font-size="12" font-weight="700" fill="#0f172a">photograph</text>
+            <!-- Titik p pada foto -->
+            <circle cx="94" cy="62" r="3.5" fill="#dc2626" />
+            <text x="80" y="66" font-size="12" font-weight="800" fill="#dc2626">p</text>
+          </g>
+
+          <!-- Panah Transfer Brightness Value ke Digital Orthophoto Array -->
+          <g transform="translate(255, 76)">
+            <polygon points="0,4 165,4 165,-3 185,8 165,19 165,12 0,12" fill="#94a3b8" stroke="#334155" stroke-width="1.2" />
+            <text x="90" y="31" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">Brightness value for point p</text>
+            <text x="90" y="43" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">transferred to digital orthophoto array</text>
+          </g>
+
+          <!-- Digital Orthophoto Array (Kanan Atas) -->
+          <g transform="translate(445, 22)">
+            <text x="50" y="12" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Digital orthophoto</text>
+            <text x="50" y="24" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">array</text>
+            <rect x="10" y="32" width="80" height="72" fill="#ffffff" stroke="#1e293b" stroke-width="1.5" />
+            <!-- Grid kecil -->
+            <rect x="10" y="88" width="80" height="16" fill="#cbd5e1" />
+            <rect x="34" y="88" width="8" height="8" fill="#0f172a" />
+            <line x1="10" y1="48" x2="90" y2="48" stroke="#94a3b8" stroke-width="0.8" />
+            <line x1="10" y1="64" x2="90" y2="64" stroke="#94a3b8" stroke-width="0.8" />
+            <line x1="10" y1="80" x2="90" y2="80" stroke="#94a3b8" stroke-width="0.8" />
+            <line x1="30" y1="32" x2="30" y2="104" stroke="#94a3b8" stroke-width="0.8" />
+            <line x1="50" y1="32" x2="50" y2="104" stroke="#94a3b8" stroke-width="0.8" />
+            <line x1="70" y1="32" x2="70" y2="104" stroke="#94a3b8" stroke-width="0.8" />
+            <text x="50" y="118" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">Pixel corresponding</text>
+            <text x="50" y="130" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">to ground point P</text>
+          </g>
+
+          <!-- DEM di Bawah (X, Y, Z) -->
+          <g transform="translate(80, 145)">
+            <!-- Sumbu Z, Y, X -->
+            <line x1="20" y1="115" x2="20" y2="15" stroke="#0f172a" stroke-width="1.5" />
+            <text x="14" y="12" font-size="12" font-weight="700" fill="#0f172a">Z</text>
+            <line x1="20" y1="115" x2="430" y2="115" stroke="#0f172a" stroke-width="1.5" />
+            <text x="436" y="119" font-size="12" font-weight="700" fill="#0f172a">X</text>
+            <line x1="20" y1="115" x2="115" y2="45" stroke="#0f172a" stroke-width="1.5" />
+            <text x="120" y="42" font-size="12" font-weight="700" fill="#0f172a">Y</text>
+
+            <!-- Permukaan DEM -->
+            <path d="M 55,95 Q 160,65 255,75 Q 340,65 415,85 L 365,110 Q 250,95 140,112 Z"
+                  fill="#e2e8f0" stroke="#475569" stroke-width="1.5" />
+            <text x="395" y="72" font-size="12" font-weight="700" fill="#0f172a">DEM</text>
+
+            <!-- Ground point P -->
+            <circle cx="152" cy="94" r="3.5" fill="#dc2626" />
+            <text x="162" y="127" font-size="11.5" font-weight="700" fill="#0f172a">Ground point P (X, Y, Z)</text>
+          </g>
+
+          <!-- Garis Collinearity L -> p -> P -->
+          <line x1="260" y1="28" x2="232" y2="239" stroke="#dc2626" stroke-width="1.8" />
+        </svg>
+      `,
+
+      // 9. Stereoscopic Parallax of Vertical Aerial Photographs
+      stereoscopicParallax: `
+        <svg viewBox="0 0 600 265" class="w-full h-auto bg-white rounded-xl border border-slate-200 p-2">
+          <!-- Garis Jalur Terbang & Pesawat -->
+          <line x1="95" y1="28" x2="475" y2="28" stroke="#0f172a" stroke-width="1.5" stroke-dasharray="10,6" />
+          <!-- Pesawat sederhana -->
+          <g transform="translate(480, 14)">
+            <path d="M 10,16 L 45,16 L 60,10 L 65,16 L 75,18 L 65,22 L 10,22 L 2,12 Z" fill="#e2e8f0" stroke="#1e293b" stroke-width="1.4" />
+            <circle cx="66" cy="25" r="2.5" fill="#1e293b" />
+          </g>
+
+          <!-- Stasiun Pemotretan 1 (L1) -->
+          <text x="165" y="18" font-size="13" font-weight="800" fill="#dc2626">L₁</text>
+          <line x1="115" y1="45" x2="225" y2="45" stroke="#2563eb" stroke-width="1.8" />
+          <line x1="165" y1="28" x2="165" y2="45" stroke="#0f172a" stroke-width="1.3" />
+          <text x="154" y="41" font-size="11" font-weight="700" fill="#0f172a">o</text>
+
+          <!-- Stasiun Pemotretan 2 (L2) -->
+          <text x="365" y="18" font-size="13" font-weight="800" fill="#dc2626">L₂</text>
+          <line x1="315" y1="45" x2="425" y2="45" stroke="#2563eb" stroke-width="1.8" />
+          <line x1="365" y1="28" x2="365" y2="45" stroke="#0f172a" stroke-width="1.3" />
+          <text x="360" y="57" font-size="11" font-weight="700" fill="#0f172a">o'</text>
+
+          <!-- Permukaan Medan (Lembah B & Puncak Bukit A) -->
+          <path d="M 140,235 L 285,235 Q 335,205 375,165 Q 405,135 425,162 Q 465,212 525,228"
+                fill="none" stroke="#1e293b" stroke-width="2.2" />
+          <circle cx="285" cy="235" r="3.5" fill="#0f172a" />
+          <text x="282" y="250" font-size="12" font-weight="800" fill="#0f172a">B</text>
+
+          <circle cx="403" cy="147" r="3.5" fill="#dc2626" />
+          <text x="412" y="148" font-size="12" font-weight="800" fill="#dc2626">A</text>
+
+          <!-- Sinar dari L1 ke B dan A -->
+          <line x1="165" y1="28" x2="285" y2="235" stroke="#0f172a" stroke-width="1.3" />
+          <text x="177" y="41" font-size="11" font-weight="700" fill="#0f172a">b</text>
+          <line x1="165" y1="28" x2="403" y2="147" stroke="#dc2626" stroke-width="1.3" />
+          <text x="202" y="41" font-size="11" font-weight="700" fill="#dc2626">a</text>
+
+          <!-- Sinar dari L2 ke B dan A -->
+          <line x1="365" y1="28" x2="285" y2="235" stroke="#0f172a" stroke-width="1.3" />
+          <text x="345" y="41" font-size="11" font-weight="700" fill="#0f172a">b'</text>
+          <line x1="365" y1="28" x2="403" y2="147" stroke="#dc2626" stroke-width="1.3" />
+          <text x="373" y="41" font-size="11" font-weight="700" fill="#dc2626">a'</text>
+        </svg>
+      `
+    };
+
+    // =========================================================================
+    // BANK 25 SOAL KOMPREHENSIF (100% MATERI PPT, KUNCI ACAK MERATA)
+    // Pola Kunci: C, A, E, B, D, A, D, B, E, C, B, E, A, D, C, E, B, D, A, C, D, A, C, E, B
+    // =========================================================================
+    const QUIZ_QUESTIONS = [
+      {
+        id: 1,
+        topic: "Pengantar & Karakteristik Dasar",
+        question: "Data citra dalam fotogrametri terbagi menjadi foto udara dan ortofoto, di mana keduanya memiliki karakteristik geometris dan tingkat ketelitian pengukuran yang berbeda. Manakah pernyataan yang paling tepat menjelaskan implikasi perbedaan mendasar antara foto udara dan ortofoto?",
+        visual: null,
+        options: [
+          "Foto udara memiliki ketelitian planimetrik seragam sehingga langsung dapat digunakan untuk pengukuran jarak lapangan tanpa koreksi, sedangkan ortofoto masih mengandung pergeseran relief.",
+          "Ortofoto dan foto udara memiliki sifat geometris yang identik pada daerah datar, tetapi ortofoto hanya digunakan untuk interpretasi kualitatif karena ketelitian pengukurannya lebih rendah.",
+          "Perbedaan sifat geometris dan tingkat ketelitian pengukuran antara foto udara dan ortofoto menentukan ketepatan pemilihan pemanfaatan masing-masing data dalam pekerjaan pemetaan dan GIS.",
+          "Foto udara telah melalui koreksi kemiringan kamera secara penuh saat akuisisi sensor sehingga tingkat ketelitian pengukurannya setara dengan ortofoto konvensional.",
+          "Ortofoto merupakan citra hasil proyeksi sentral yang dikalibrasi radiometriknya sehingga memiliki ketelitian vertikal lebih tinggi daripada pasangan stereo foto udara."
+        ],
+        correct: 2, // C
+        explanation: "Berdasarkan pengantar karakteristik citra fotogrametri, foto udara dan ortofoto memiliki sifat geometris serta tingkat ketelitian pengukuran yang berbeda. Memahami perbedaan sifat geometris dan ketelitian kedua jenis data tersebut sangat penting karena memberikan petunjuk bagaimana masing-masing data dapat digunakan secara tepat sesuai kebutuhan aplikasi."
+      },
+      {
+        id: 2,
+        topic: "Sistem Proyeksi (Perspektif Sentral)",
+        question: "Perhatikan ilustrasi perbandingan dua sistem proyeksi fotogrametri berikut. Pada sistem proyeksi yang ditunjukkan di bagian kiri (Foto Udara), bagaimana perilaku geometris garis dan ukuran objek 3D saat diproyeksikan ke bidang foto 2D?",
+        visual: {
+          svg: SVG_DIAGRAMS.projectionTypes,
+          caption: "Perbandingan sistem proyeksi sentral pada foto udara dan proyeksi orthogonal pada ortofoto."
+        },
+        options: [
+          "Objek yang posisinya lebih dekat ke pusat kamera akan tampak lebih besar, dan garis-garis sejajar di permukaan bumi akan tampak memusat (konvergen) menuju titik hilang.",
+          "Semua sinar proyeksi jatuh tegak lurus terhadap bidang gambar sehingga objek dekat maupun jauh mempertahankan ukuran proporsional yang seragam.",
+          "Garis-garis sejajar di permukaan bumi tetap tergambar sejajar pada bidang film, namun objek yang jauh dari kamera tampak membesar akibat refraksi lensa.",
+          "Sistem proyeksi bekerja berdasarkan dua pusat perspektif dalam satu kali eksposur tunggal sehingga menghilangkan efek kemiringan foto.",
+          "Objek yang dekat dengan kamera tampak mengecil secara radial menjauhi principal point karena seluruh berkas sinar berpotongan di bidang datum."
+        ],
+        correct: 0, // A
+        explanation: "Foto udara menggunakan sistem proyeksi perspektif sentral (seperti cara kerja mata manusia melihat objek). Pada proyeksi perspektif sentral dengan satu pusat perspektif, objek yang lebih dekat ke kamera akan tampak lebih besar, dan garis-garis yang sejajar di permukaan bumi akan tampak memusat."
+      },
+      {
+        id: 3,
+        topic: "Collinearity Equation",
+        question: "Dalam sistem proyeksi perspektif sentral maupun proses ortorektifikasi, perhitungan posisi titik dijelaskan berdasarkan konsep <em>collinearity equation</em>. Hubungan geometris apa yang didefinisikan oleh persamaan kolinearitas tersebut?",
+        visual: null,
+        options: [
+          "Hubungan kesebangunan antara jarak fokus kamera, tinggi terbang di atas datum, dan besarnya sudut kemiringan sumbu optik kamera (omega, phi, kappa).",
+          "Hubungan transformasi koordinat piksel baris-kolom (r, c) menjadi koordinat fiducial mark (x, y) pada bidang sensor CCD tanpa melibatkan posisi tanah.",
+          "Hubungan tegak lurus antara bidang ortofoto horizontal, permukaan Digital Terrain Model (DTM), dan titik nadir di permukaan datum referensi.",
+          "Hubungan kesejajaran antara dua stasiun pemotretan udara yang saling bertampalan (stereopair) untuk menghitung beda paralaks absolut.",
+          "Hubungan bahwa titik pusat perspektif kamera, titik citra pada foto, dan titik objek yang bersesuaian di atas tanah berada dalam satu garis lurus."
+        ],
+        correct: 4, // E
+        explanation: "Konsep collinearity equation (persamaan kolinearitas) menyatakan bahwa titik pusat kamera, titik pada foto, serta titik objek di atas tanah berada dalam satu garis lurus. Persamaan ini digunakan baik untuk menghitung posisi titik pada proyeksi perspektif sentral maupun menjadi formula utama dalam mengubah proyeksi sentral menjadi proyeksi orthogonal pada ortorektifikasi."
+      },
+      {
+        id: 4,
+        topic: "Geometri & Proses Ortorektifikasi",
+        question: "Amati diagram geometri proses ortorektifikasi berikut. Dalam proses mengubah <em>Original Image</em> yang miring (<em>oblique/tilted</em>) menjadi <em>Orthophoto</em> yang tegak dan sejajar permukaan bumi, mekanisme fotogrametris apa yang berlangsung?",
+        visual: {
+          svg: SVG_DIAGRAMS.orthorectificationGeometry,
+          caption: "Skema geometri proses ortorektifikasi dari pusat kamera, original image, DTM, hingga bidang orthophoto."
+        },
+        options: [
+          "Nilai piksel pada orthophoto diproyeksikan secara miring menuju pusat kamera untuk menentukan parameter orientasi dalam (IOP) baru pada DTM.",
+          "Melalui collinearity equation (proses space resection dan space intersection), sinar dari pusat kamera melalui koordinat foto original image menentukan posisi 3D (X,Y,Z) di DTM, lalu dikembalikan tegak lurus ke orthophoto untuk mengisi nilai piksel.",
+          "Koordinat X,Y,Z pada DTM diratakan terlebih dahulu terhadap bidang datum referensi, kemudian digeser secara radial menjauhi titik utama foto.",
+          "Citra original image dipotong menjadi grid persegi lalu diregangkan secara afin 2D menggunakan titik kontrol tanah tanpa memerlukan informasi ketinggian DTM.",
+          "Sinar proyeksi ditarik tegak lurus dari pusat kamera menuju permukaan DTM untuk menghitung tinggi terbang rata-rata sebelum membentuk citra oblique."
+        ],
+        correct: 1, // B
+        explanation: "Sesuai diagram geometri ortorektifikasi, citra original image umumnya tidak tegak lurus akibat posisi kamera yang miring (tilted). Melalui proses space resection dan space intersection berbasis collinearity equation, sinar dari pusat kamera melalui koordinat foto pada original image menentukan posisi 3D (X, Y, Z) di DTM, kemudian nilai dari DTM dikembalikan secara tegak lurus (orthogonal) ke bidang orthophoto untuk mengisi nilai piksel-pikselnya."
+      },
+      {
+        id: 5,
+        topic: "Data Masukan Ortorektifikasi",
+        question: "Untuk menjalankan proses ortorektifikasi secara lengkap sehingga proyeksi perspektif sentral berubah menjadi proyeksi orthogonal dengan koreksi elevasi per piksel, kumpulan data masukan apa saja yang wajib tersedia?",
+        visual: null,
+        options: [
+          "Citra foto udara mentah, peta topografi vektor skala besar, data paralaks stereoskopis, dan nilai tinggi terbang rata-rata.",
+          "Digital Surface Model (DSM), foto udara dengan overlap minimal 30%, koordinat titik kontrol lapangan, dan parameter kalibrasi lensa.",
+          "Citra foto udara, pasangan stereomate, parameter orientasi dalam (IOP), dan data kontur interval rapat.",
+          "Digital Elevation Model (DEM), citra foto udara, Exterior Orientation Parameters (EOP) foto, serta informasi piksel foto (row dan column).",
+          "Model Elevasi Digital (DEM), citra ortofoto konvensional, parameter orientasi relatif, dan koordinat fiducial mark."
+        ],
+        correct: 3, // D
+        explanation: "Untuk melakukan proses ortorektifikasi yang mengubah proyeksi sentral menjadi proyeksi orthogonal menggunakan collinearity equation, data yang dibutuhkan meliputi: (1) DEM untuk mengoreksi elevasi per pikselnya, (2) citra foto udara, (3) Exterior Orientation Parameters (EOP) foto, dan (4) informasi piksel foto (row dan column)."
+      },
+      {
+        id: 6,
+        topic: "Tahapan Koreksi Elevasi & Bangunan",
+        question: "Perhatikan kelima tahapan visualisasi transformasi geometri pada gambar berikut. Pada tahapan ke-3 (<strong>Ortho + DEM (DTM)</strong>), mengapa garis-garis grid medan sudah tampak lurus sempurna tetapi dinding/fasad samping bangunan masih terlihat miring?",
+        visual: {
+          svg: SVG_DIAGRAMS.fiveStagesGrid,
+          caption: "Lima tahapan transformasi dari raw foto hingga ortho + DSM tanpa bayangan."
+        },
+        options: [
+          "Karena DTM hanya merepresentasikan ketinggian permukaan tanah (ground) dan tidak menyertakan ketinggian bangunan, sehingga efek bukit hilang namun koreksi elevasi hanya dilakukan pada posisi titik tanah.",
+          "Karena pada tahap ke-3 belum dilakukan proses resampling piksel sehingga nilai kecerahan dinding bangunan masih tertinggal di grid awal.",
+          "Karena DTM memiliki resolusi spasial lebih kasar daripada DSM sehingga batas atap bangunan mengalami pergeseran radial menuju pusat foto.",
+          "Karena pada tahap ke-3 digunakan teknik multi-ray photogrammetry yang justru menonjolkan fasad bangunan agar mudah diidentifikasi.",
+          "Karena proses rektifikasi pada tahap ke-3 belum memasukkan parameter orientasi luar (EOP) kamera sehingga kamera dianggap dalam kondisi miring (oblique)."
+        ],
+        correct: 0, // A
+        explanation: "Pada tahapan Ortho + DEM (DTM), model elevasi yang digunakan masih berupa Terrain (DTM) yang hanya menyatakan ketinggian permukaan tanah (ground) dan tidak mencakup ketinggian bangunan. Akibatnya, efek topografi perbukitan pada grid sudah hilang dan piksel-piksel telah di-resampling sesuai posisi DTM, tetapi efek fasad bangunan tetap terlihat karena atap bangunan tidak dikoreksi elevasinya."
+      },
+      {
+        id: 7,
+        topic: "Tahapan Koreksi DSM & Bayangan",
+        question: "Merujuk pada tahapan visualisasi ke-4 dan ke-5 pada proses pembentukan ortofoto menggunakan DSM (<em>Digital Surface Model</em>), masalah apa yang masih muncul pada tahap ke-4 (<strong>Ortho + DSM dengan bayangan</strong>) dan bagaimana solusi teknis untuk menghilangkannya pada tahap ke-5?",
+        visual: {
+          svg: SVG_DIAGRAMS.fiveStagesGrid,
+          caption: "Perbandingan tahap 4 (Ortho + DSM masih ada bayangan) dan tahap 5 (Ortho + DSM tanpa bayangan)."
+        },
+        options: [
+          "Batas atap bangunan belum bergeser ke fondasi; solusinya adalah menurunkan tinggi terbang pesawat agar sudut pandang lebih sempit.",
+          "Efek relief perbukitan masih melengkung; solusinya adalah menggabungkan data DTM dan DSM secara bersamaan dalam satu persamaan kolinearitas.",
+          "Fasad samping bangunan masih tampak miring; solusinya adalah melakukan resampling bilinear pada area sekitar dinding bangunan.",
+          "Bekas posisi atap lama masih teridentifikasi sebagai area bayangan/tertutup; solusinya adalah menggunakan multi-ray photogrammetry dengan menambahkan banyak foto (n-foto) yang meng-cover area bayangan tersebut.",
+          "Nilai kecerahan atap bangunan hilang seluruhnya; solusinya adalah memproyeksikan ulang citra ke bidang datum menggunakan proyeksi sentral."
+        ],
+        correct: 3, // D
+        explanation: "Ketika menggunakan DSM (elevasi surface termasuk ketinggian bangunan), posisi boundary atap sudah bergeser ke posisi yang benar dan efek bukit hilang, tetapi bekas posisi atap sebelumnya masih tertinggal sebagai bayangan (area yang tertutup/occluded pada foto tunggal). Untuk menghilangkan bayangan tersebut (tahap 5), digunakan teknik multi-ray photogrammetry dengan menambahkan banyak foto (n-foto) sebanyak mungkin yang mencakup area bayangan tersebut."
+      },
+      {
+        id: 8,
+        topic: "Interpretasi Rumus Skala Foto Udara",
+        question: "Skala foto udara ($S$) dirumuskan sebagai $S = \\frac{f}{H - h}$, di mana $f$ adalah panjang fokus kamera, $H$ adalah tinggi terbang di atas datum, dan $h$ adalah elevasi permukaan tanah di atas datum. Berdasarkan interpretasi rumus tersebut, manakah kesimpulan geometris yang paling tepat?",
+        visual: null,
+        options: [
+          "Semakin rendah elevasi permukaan tanah ($h$ kecil), penyebut $(H - h)$ mengecil sehingga skala foto udara di lembah jauh lebih besar daripada di puncak bukit.",
+          "Skala foto udara bervariasi dari titik ke titik mengikuti variasi elevasi permukaan tanah ($h$); semakin dekat objek ke kamera ($h$ semakin besar), nilai skala $S$ semakin besar.",
+          "Apabila tinggi terbang ($H$) dinaikkan dengan panjang fokus ($f$) tetap, skala foto udara membesar secara proporsional terhadap selisih ketinggian medan.",
+          "Skala foto udara bersifat konstan di seluruh bagian foto apabila kamera memiliki panjang fokus ($f$) yang besar meskipun topografi sangat berbukit.",
+          "Variasi nilai $h$ hanya memengaruhi skala pada foto udara miring (oblique), sedangkan pada foto udara vertikal nilai $(H - h)$ selalu bernilai tetap."
+        ],
+        correct: 1, // B
+        explanation: "Dari rumus S = f / (H - h), karena tinggi terbang H dan panjang fokus f tetap dalam satu pemotretan, maka nilai skala S bergantung langsung pada elevasi medan (h). Semakin tinggi elevasi objek (h besar), objek semakin dekat ke kamera sehingga penyebut (H - h) mengecil dan menghasilkan skala S yang lebih besar. Inilah penyebab skala foto udara bervariasi dari titik ke titik."
+      },
+      {
+        id: 9,
+        topic: "Penggunaan Skala Rerata Foto Udara",
+        question: "Dalam praktiknya, sering digunakan persamaan skala rerata foto udara yang dinyatakan dengan rumus $S_{\\text{avg}} = \\frac{f}{H - h_{\\text{avg}}}$. Kapan penggunaan nilai skala rerata ($S_{\\text{avg}}$) ini direkomendasikan secara tepat menurut kaidah fotogrametri?",
+        visual: null,
+        options: [
+          "Untuk menghitung luas wilayah perkotaan yang memiliki banyak gedung pencakar langit dengan variasi ketinggian ekstrem.",
+          "Untuk menentukan posisi koordinat planimetrik presisi pada foto udara miring (high oblique) sebelum proses ortorektifikasi.",
+          "Untuk seluruh titik pada foto udara vertikal tanpa memandang perbedaan elevasi antara puncak gunung dan dasar lembah.",
+          "Untuk mengoreksi pergeseran relief (relief displacement) secara langsung tanpa memerlukan data Digital Elevation Model.",
+          "Hanya direkomendasikan untuk titik-titik yang berada tepat pada ketinggian permukaan rerata ($h_{\\text{avg}}$) dari medan yang dipotret."
+        ],
+        correct: 4, // E
+        explanation: "Skala rerata foto udara (S_avg = f / (H - h_avg)) hanya memberikan nilai skala yang akurat dan direkomendasikan secara khusus untuk titik-titik yang berada pada nilai ketinggian permukaan rerata (h_avg), karena titik di atas atau di bawah h_avg tetap memiliki skala lokal yang berbeda."
+      },
+      {
+        id: 10,
+        topic: "Skala Foto & Pengaruh Tinggi Terbang",
+        question: "Selain menggunakan parameter kamera dan ketinggian, skala foto dapat dinyatakan melalui perbandingan jarak $S = \\frac{ab}{AB}$. Berdasarkan prinsip ini serta ilustrasi foto udara pada berbagai ketinggian terbang (misalnya 6.000 ft vs 12.000 ft), bagaimana pengaruh kenaikan tinggi terbang ($H$) terhadap citra foto udara?",
+        visual: null,
+        options: [
+          "Jarak objek di foto ($ab$) membesar dua kali lipat untuk jarak lapangan ($AB$) yang sama, sehingga cakupan area foto menjadi semakin sempit.",
+          "Cakupan area liputan foto tetap sama luasnya, tetapi jarak objek di foto ($ab$) membesar karena panjang fokus efektif kamera meningkat.",
+          "Menaikkan tinggi terbang ($H$) memperkecil skala foto sehingga jarak objek di foto ($ab$) tampak lebih kecil untuk jarak lapangan ($AB$) yang sama, namun cakupan area daratan yang terekam menjadi jauh lebih luas.",
+          "Perubahan tinggi terbang hanya memengaruhi distorsi radial di tepi foto tanpa mengubah perbandingan antara jarak di foto ($ab$) dan jarak di lapangan ($AB$).",
+          "Menaikkan tinggi terbang ($H$) membuat skala foto udara menjadi seragam (uniform) di seluruh medan sehingga tidak lagi memerlukan DEM."
+        ],
+        correct: 2, // C
+        explanation: "Pada rumus S = ab / AB (perbandingan jarak objek di foto terhadap jarak objek di lapangan) dan S = f / (H - h), peningkatan tinggi terbang H (misalnya dari 6.000 ft menjadi 12.000 ft) menyebabkan skala foto mengecil. Akibatnya, objek yang sama di lapangan (AB) akan tampak lebih kecil ukurannya pada foto (ab), sementara area permukaan bumi yang tercakup dalam satu lembar foto menjadi jauh lebih luas."
+      },
+      {
+        id: 11,
+        topic: "Perbandingan Proyeksi Map vs Photo",
+        question: "Perhatikan diagram perbandingan antara (a) <em>Map (orthographic projection)</em> dan (b) <em>Photo (perspective projection)</em> berikut. Mengapa dua pohon yang memiliki tinggi fisik identik—satu di lembah dan satu di puncak bukit—tergambar berbeda bentuk dan posisinya pada <em>Top View</em> foto udara (b)?",
+        visual: {
+          svg: SVG_DIAGRAMS.scaleComparisonTree,
+          caption: "Perbandingan proyeksi orthogonal pada peta/ortofoto (a) dan proyeksi perspektif pada foto udara (b)."
+        },
+        options: [
+          "Pada proyeksi perspektif (b), berkas sinar memusat ke pusat lensa L sehingga variasi elevasi medan menyebabkan variasi skala dan pergeseran posisi radial (relief displacement) menjauhi principal point.",
+          "Pada proyeksi orthographic (a), sinar proyeksi memusat ke titik nadir sehingga pohon di puncak bukit mengalami pemendekan tinggi.",
+          "Pada proyeksi perspektif (b), pohon di lembah berada lebih dekat ke pusat lensa L dibandingkan pohon di bukit sehingga skalanya lebih besar.",
+          "Pada proyeksi orthographic (a), relief displacement terjadi ke arah dalam menuju principal point sehingga kedua pohon tampak sejajar.",
+          "Pada proyeksi perspektif (b), pohon yang berada tepat di bawah principal point akan mengalami relief displacement paling maksimum."
+        ],
+        correct: 0, // A
+        explanation: "Pada diagram (b) Photo (perspective projection), seluruh berkas sinar memusat ke titik pusat kamera L. Akibatnya, variasi ketinggian permukaan tanah (lembah vs bukit) dan kemiringan sudut sinar dari principal point menyebabkan skala bervariasi (varied scale) serta timbulnya distorsi geometri berupa pergeseran posisi titik pada foto (relief displacement) secara radial."
+      },
+      {
+        id: 12,
+        topic: "Keseragaman Skala Ortofoto & Alur Piksel",
+        question: "Ortofoto memiliki skala yang konstan dan seragam (<em>uniform</em>) di seluruh cakupan citranya. Merujuk pada skema proses produksi ortofoto digital berikut, urutan transformasi koordinat mana yang menghubungkan satu piksel ortofoto hingga memperoleh nilai piksel citra aslinya?",
+        visual: {
+          svg: SVG_DIAGRAMS.digitalOrthophotoArray,
+          caption: "Skema proses produksi ortofoto digital (Digital orthophoto array dan DEM array)."
+        },
+        options: [
+          "1 piksel koordinat foto (r,c) -> transformasi afin -> 1 koordinat foto (x,y) -> space resection -> 1 koordinat tanah (X,Y,Z).",
+          "1 piksel ortofoto -> 1 koordinat tanah (X,Y,Z) pada DEM -> melalui Collinearity Equation menjadi 1 koordinat foto (x,y) -> melalui transformasi koordinat menjadi 1 koordinat piksel foto (r,c).",
+          "1 groundel DEM (X,Y,Z) -> proyeksi orthographic -> 1 koordinat piksel foto (r,c) -> melalui Collinearity Equation menjadi 1 koordinat foto (x,y).",
+          "1 piksel foto (x,y) -> koreksi lensa radial -> 1 piksel ortofoto (r,c) -> interpolasi elevasi menjadi 1 koordinat tanah (X,Y,Z).",
+          "1 koordinat tanah (X,Y,Z) -> transformasi koordinat 2D -> 1 koordinat piksel foto (r,c) -> melalui Collinearity Equation menjadi nilai kecerahan piksel."
+        ],
+        correct: 1, // B
+        explanation: "Skala konstan pada ortofoto tercapai karena koreksi ketinggian (h) piksel demi piksel menggunakan DEM dan resampling. Alur pemetaannya: setiap 1 piksel pada digital orthophoto array berkorespondensi dengan 1 nilai koordinat tanah (X, Y, Z) pada DEM array -> diproyeksikan menggunakan Collinearity Equation menjadi 1 nilai koordinat foto (x, y) -> kemudian dikonversi melalui transformasi koordinat menjadi 1 nilai koordinat piksel foto (row, column) untuk dilakukan resampling."
+      },
+      {
+        id: 13,
+        topic: "Interpretasi Rumus Relief Displacement",
+        question: "Perhatikan diagram geometri <em>relief displacement</em> dan rumus $d = \\frac{rh}{H}$ berikut. Jika diketahui $r$ adalah jarak radial titik citra terdistorsi ($a$) ke <em>principal point</em> ($o$), $h$ adalah tinggi objek di atas datum, dan $H$ adalah tinggi terbang di atas datum, faktor apa yang menyebabkan nilai pergeseran relief ($d$) menjadi semakin besar?",
+        visual: {
+          svg: SVG_DIAGRAMS.reliefDisplacement,
+          caption: "Geometri pergeseran relief (d) akibat ketinggian objek (h) di atas datum."
+        },
+        options: [
+          "Posisi titik pada foto semakin jauh dari principal point (nilai r membesar) atau tinggi terbang kamera diturunkan (nilai H mengecil).",
+          "Posisi titik pada foto semakin mendekati principal point (nilai r mengecil) dan tinggi terbang pesawat dinaikkan (nilai H membesar).",
+          "Panjang fokus kamera (f) diperbesar dua kali lipat sementara jarak radial (r) dan tinggi objek (h) dipertahankan tetap.",
+          "Objek berada tepat pada bidang datum referensi (h = 0) dan terletak di tepi terluar bidang foto udara.",
+          "Tinggi terbang kamera (H) dinaikkan secara signifikan untuk memperkecil jarak radial (R) objek di permukaan datum."
+        ],
+        correct: 0, // A
+        explanation: "Berdasarkan rumus d = (r · h) / H, besarnya relief displacement (d) berbanding lurus dengan jarak radial titik citra dari principal point (r) serta ketinggian objek dari datum (h), dan berbanding terbalik dengan tinggi terbang (H). Oleh karena itu, semakin jauh jarak titik dari principal point (r besar) atau jika tinggi terbang diturunkan (H kecil), maka relief displacement (d) akan semakin besar."
+      },
+      {
+        id: 14,
+        topic: "Arah & Sifat Relief Displacement",
+        question: "Dalam distorsi geometri pada foto udara vertikal, bagaimana karakteristik pergeseran posisi gambar objek (<em>relief displacement</em>) untuk objek yang berada di atas datum maupun di bawah datum?",
+        visual: null,
+        options: [
+          "Bergeser sejajar sumbu terbang pesawat (arah X) menuju titik nadir apabila elevasi objek berada di atas bidang datum.",
+          "Bergeser melingkar (tangensial) mengelilingi principal point dengan besar pergeseran yang sama di seluruh radius foto.",
+          "Tidak mengalami pergeseran posisi apabila tinggi terbang (H) lebih besar dari panjang fokus (f), kecuali pada bagian tengah foto.",
+          "Terjadi secara radial dari principal point; objek di atas datum bergeser radial keluar (menjauhi principal point), sedangkan objek di bawah datum bergeser radial ke dalam (mendekati principal point), dan bernilai nol tepat di principal point.",
+          "Bergeser secara orthogonal menuju tepi foto terluar tanpa dipengaruhi oleh jarak radial titik tersebut terhadap titik pusat foto."
+        ],
+        correct: 3, // D
+        explanation: "Relief displacement merupakan pergeseran posisi gambar objek secara radial terhadap principal point akibat ketinggian objek di atas atau di bawah datum. Objek yang lebih tinggi dari datum bergeser radial menjauhi principal point (sehingga puncak gedung tinggi tampak rebah keluar), sedangkan objek di bawah datum bergeser radial menuju principal point. Tepat di principal point (r = 0), nilai d = 0."
+      },
+      {
+        id: 15,
+        topic: "Ortofoto Konvensional vs True Orthophoto",
+        question: "Perhatikan diagram perbandingan antara ortofoto konvensional (atas) dan <em>True Orthophoto</em> (bawah) berikut. Mengapa pada ortofoto konvensional tetap terjadi efek rebah bangunan (<em>building lean</em>) dan area yang tertutup (<em>occlusion</em>) seperti titik <em>b</em>?",
+        visual: {
+          svg: SVG_DIAGRAMS.trueOrthoComparison,
+          caption: "Perbandingan efek occlusion pada ortofoto konvensional (DTM) vs liputan multi-ray pada True Orthophoto (DSM)."
+        },
+        options: [
+          "Karena ortofoto konvensional menggunakan sensor kamera miring (oblique) tanpa melalui proses proyeksi kolinearitas.",
+          "Karena ortofoto konvensional menggunakan DSM beresolusi terlalu tinggi sehingga dinding bangunan ikut terproyeksi ke samping.",
+          "Karena ortofoto konvensional hanya menggunakan ground DEM (DTM) untuk mengeliminasi relief displacement medan tanah, sehingga objek non-tanah tinggi (bangunan/jembatan) tetap rebah dan menutupi area tanah di belakangnya.",
+          "Karena ortofoto konvensional diproses menggunakan akuisisi pemotretan dengan pertampalan (overlap) 90% yang menyebabkan duplikasi piksel atap.",
+          "Karena pada ortofoto konvensional setiap piksel diambil dari citra dengan sudut pandang paling miring agar dinding bangunan terlihat jelas."
+        ],
+        correct: 2, // C
+        explanation: "Ortofoto konvensional memakai ground DEM (DTM) untuk menghilangkan relief displacement permukaan tanah. Karena DTM tidak memodelkan ketinggian objek buatan seperti gedung tinggi atau jembatan, objek tinggi tersebut tetap mengalami efek rebah (building lean) dan menutupi area tanah di belakangnya (occlusion)."
+      },
+      {
+        id: 16,
+        topic: "Syarat Pembentukan True Orthophoto",
+        question: "Untuk menghasilkan <em>True Orthophoto</em> di mana atap setiap bangunan terletak tepat tegak lurus di atas fondasinya tanpa pergeseran posisi dan tanpa area terhalang (<em>occlusion</em>), kombinasi data dan strategi akuisisi apa yang digunakan?",
+        visual: null,
+        options: [
+          "Menggunakan DTM (Digital Terrain Model), pemotretan tunggal dengan kamera sudut lebar (wide-angle), dan koreksi kontras radiometrik.",
+          "Menggunakan DSM (Digital Surface Model), akuisisi pemotretan dengan pertampalan (overlap) rendah 30–40%, dan metode forward projection.",
+          "Menggunakan DTM (Digital Terrain Model), akuisisi pemotretan overlap 60%, dan interpolasi nearest neighbor pada tepi atap bangunan.",
+          "Menggunakan DSM (Digital Surface Model), foto udara tunggal vertikal dari ketinggian terbang sangat tinggi, dan stereomate.",
+          "Menggunakan DSM (Digital Surface Model) dan akuisisi pemotretan dengan overlay/overlap tinggi (80–90%) sehingga setiap piksel dapat diambil dari citra dengan pandangan paling tegak dan tidak terhalang."
+        ],
+        correct: 4, // E
+        explanation: "True Orthophoto dibuat menggunakan Model Permukaan Digital (DSM) yang mencakup elevasi atap bangunan serta akuisisi pemotretan udara dengan overlay/overlap tinggi (80–90%). Dengan multi-ray photogrammetry ini, setiap piksel dipilih dari citra yang memiliki sudut pandang paling tegak dan tidak terhalang, sehingga atap bangunan berada tepat di atas fondasinya tanpa pergeseran."
+      },
+      {
+        id: 17,
+        topic: "Non-Geometrik: Tingkatan Produk",
+        question: "Ditinjau dari aspek non-geometrik pada kategori <strong>Tingkatan Produk</strong>, bagaimana perbedaan mendasar status produk antara foto udara dan ortofoto?",
+        visual: null,
+        options: [
+          "Foto udara merupakan produk turunan sekunder hasil rektifikasi 2D, sedangkan ortofoto merupakan produk primer mentah langsung dari sensor kamera digital.",
+          "Foto udara merupakan produk primer mentah hasil tangkapan sensor kamera digital atau pemindaian film analog, sedangkan ortofoto merupakan produk akhir hasil pemrosesan backward projection dan resampling.",
+          "Keduanya merupakan produk primer mentah, namun foto udara dihasilkan dari pemindaian film analog sedangkan ortofoto dihasilkan langsung oleh sensor CCD.",
+          "Foto udara adalah produk akhir siap pakai untuk base map GIS, sedangkan ortofoto adalah produk mentah yang masih memerlukan koreksi radiometrik dan geometrik.",
+          "Ortofoto merupakan produk primer hasil proyeksi forward dari sensor ke tanah, sedangkan foto udara merupakan produk akhir hasil proyeksi backward."
+        ],
+        correct: 1, // B
+        explanation: "Dari sisi tingkatan produk (non-geometrik): Foto udara merupakan produk primer mentah yang diperoleh langsung dari tangkapan sensor kamera digital maupun hasil pemindaian (scanning) film analog. Sebaliknya, ortofoto merupakan produk akhir dari foto udara yang telah diproses melalui backward projection dan resampling."
+      },
+      {
+        id: 18,
+        topic: "Mekanisme Backward Projection",
+        question: "Perhatikan diagram proses produksi ortofoto digital (<em>Figure 3.26</em>) berikut. Mengapa metode pembentukan ortofoto ini disebut sebagai proses <strong>backward projection</strong>?",
+        visual: {
+          svg: SVG_DIAGRAMS.backwardProjection,
+          caption: "Proses transfer nilai kecerahan (brightness value) melalui backward projection pada pembentukan ortofoto digital."
+        },
+        options: [
+          "Karena kamera melakukan pemotretan ke arah belakang jalur terbang pesawat untuk mengisi kekosongan piksel pada grid DEM.",
+          "Karena nilai kecerahan piksel pada digital photograph diproyeksikan maju ke permukaan DEM untuk membentuk kontur elevasi X, Y, Z.",
+          "Karena grid orthophoto array dibentuk terlebih dahulu sebelum pesawat melakukan pemotretan udara di atas titik kontrol tanah.",
+          "Karena proses dimulai dari setiap sel piksel ortofoto/DEM di tanah (Ground point P dengan X, Y, Z) yang diproyeksikan balik melalui titik L menuju koordinat foto (x, y) pada digital photograph untuk mengambil nilai kecerahan (brightness value) dan di-resampling ke piksel ortofoto.",
+          "Karena sinar cahaya dipantulkan balik dari permukaan datum menuju lensa L untuk menghitung panjang fokus efektif kamera."
+        ],
+        correct: 3, // D
+        explanation: "Seperti ditunjukkan dalam skema Figure 3.26, pembentukan ortofoto digital menggunakan metode backward projection: proses dimulai dari posisi titik tanah P (X, Y, Z) pada DEM yang berkesesuaian dengan sel piksel pada digital orthophoto array, lalu diproyeksikan balik (melalui collinearity equation) ke koordinat foto p (x, y) pada digital photograph untuk mengambil dan me-resampling nilai kecerahan (brightness value)-nya ke piksel ortofoto."
+      },
+      {
+        id: 19,
+        topic: "Non-Geometrik: Dimensi Pengamatan (Stereopair)",
+        question: "Perhatikan diagram geometri <em>Stereoscopic parallax of vertical aerial photographs</em> berikut. Pada pengamatan dimensi 3D menggunakan foto udara, fungsi utama apa yang diperoleh dari pasangan foto udara berurutan yang saling bertampalan (<em>stereopair</em>)?",
+        visual: {
+          svg: SVG_DIAGRAMS.stereoscopicParallax,
+          caption: "Geometri paralaks stereoskopis dari dua stasiun pemotretan udara vertikal berurutan (L1 dan L2)."
+        },
+        options: [
+          "Analisis relief permukaan secara 3D, ekstraksi garis kontur topografi, serta mengestimasi nilai paralaks (pergeseran posisi titik A dan B akibat perbedaan stasiun pemotretan L1 dan L2).",
+          "Menghasilkan peta planimetrik 2D berskala seragam tanpa memerlukan alat pengamatan stereoskopis maupun informasi paralaks.",
+          "Menghilangkan seluruh pergeseran relief bangunan tinggi secara otomatis tanpa memerlukan data model elevasi digital.",
+          "Mengubah data vektor topografi menjadi data raster dengan proyeksi orthogonal tegak lurus terhadap bidang datum.",
+          "Melakukan digitasi fitur di layar (on-screen digitizing) secara langsung karena setiap titik pada stereopair bebas dari distorsi skala."
+        ],
+        correct: 0, // A
+        explanation: "Pada dimensi pengamatan foto udara, pasangan foto udara berurutan yang overlap membentuk pasangan stereo (stereopair). Melalui pengamatan stereoskopis pada stereopair tersebut, dapat dilakukan analisis relief 3D, ekstraksi garis kontur, serta mengestimasi nilai parallax."
+      },
+      {
+        id: 20,
+        topic: "Dimensi Pengamatan Ortofoto (3D & Stereomate)",
+        question: "Meskipun pada dasarnya ortofoto merupakan citra planimetrik 2D, ortofoto tetap dapat dimanfaatkan untuk visualisasi tiga dimensi. Dua cara apa yang dijelaskan dalam materi untuk menghasilkan tampilan 3D dari ortofoto?",
+        visual: null,
+        options: [
+          "Menggabungkan dua foto udara tunggal menggunakan stereoskop cermin dan menghitung beda tinggi dari bayangan matahari.",
+          "Memproyeksikan ortofoto ke bidang miring (oblique) menggunakan rumus skala rerata dan menambah panjang fokus kamera.",
+          "Menampalkan (draped) ortofoto digital di atas grid DEM untuk visualisasi lanskap perspektif 3D realistis (fly-through), atau memasangkan ortofoto dengan stereomate untuk membentuk ortofoto stereoskopi.",
+          "Melakukan ekstraksi garis kontur langsung dari satu lembar ortofoto 2D menggunakan metode space intersection.",
+          "Menghilangkan nilai elevasi Z pada DEM agar ortofoto dapat dilihat secara stereoskopis tanpa memerlukan citra pasangan."
+        ],
+        correct: 2, // C
+        explanation: "Ortofoto merupakan citra planimetrik 2D, namun dapat divisualisasikan secara 3D melalui dua cara: (1) ortofoto digital ditampalkan (draped) di atas grid DEM untuk menghasilkan visualisasi lanskap perspektif 3D yang realistis (fly-through), dan (2) ortofoto dipasangkan dengan citra pendamping yang disebut stereomates untuk membentuk ortofoto stereoskopi."
+      },
+      {
+        id: 21,
+        topic: "Draping Ortofoto pada DTM vs DSM",
+        question: "Ketika ortofoto ditampalkan (<em>draped</em>) di atas model elevasi digital untuk visualisasi 3D pada objek infrastruktur tinggi seperti jalan layang (<em>flyover</em>/jembatan), perbedaan visual apa yang terjadi antara penampalan di atas <strong>DTM</strong> dibandingkan di atas <strong>DSM</strong>?",
+        visual: null,
+        options: [
+          "Pada DTM jembatan tampak melayang lurus di udara, sedangkan pada DSM jembatan tampak menempel rata mengikuti permukaan tanah di bawahnya.",
+          "Pada DTM maupun DSM jembatan sama-sama melengkung mengikuti kontur sungai di bawahnya karena ortofoto bersifat planimetrik 2D.",
+          "Pada DSM struktur jembatan hilang seluruhnya dari citra karena tertutup oleh proses koreksi elevasi permukaan.",
+          "Pada DTM struktur jembatan layang tampak melengkung turun mengikuti permukaan tanah (ground) di bawahnya, sedangkan pada DSM struktur jembatan tampak terangkat rata sesuai ketinggian permukaan atas jembatan.",
+          "Pada DTM tidak terjadi distorsi bentuk jembatan, sedangkan pada DSM jembatan mengalami pergeseran radial menjauhi jalan utama."
+        ],
+        correct: 3, // D
+        explanation: "Karena DTM hanya menyimpan elevasi permukaan tanah (bare earth/ground) tanpa elevasi bangunan atau jembatan, maka saat ortofoto di-drape di atas DTM, tekstur jembatan layang akan mengikuti kontur tanah di bawahnya (tampak melengkung turun/menempel ke tanah). Sebaliknya, pada DSM yang merekam elevasi permukaan atas (termasuk struktur jembatan), jembatan terangkat dengan geometri 3D yang sesuai elevasinya."
+      },
+      {
+        id: 22,
+        topic: "Fungsi Utama Foto Udara dalam Aplikasi GIS",
+        question: "Ditinjau dari aspek non-geometrik pada kategori <strong>Fungsi Utama dalam Aplikasi GIS</strong>, manakah rangkaian aplikasi yang merupakan fungsi utama dari <strong>foto udara</strong> (bukan ortofoto)?",
+        visual: null,
+        options: [
+          "Interpretasi kualitatif pada stereomodel, ekstraksi fitur 3D pada stereoplotter, dan pembuatan peta topografi berdasarkan stereomodel.",
+          "Peta dasar (base map) utama dalam GIS, digitasi fitur di layar (on-screen digitizing), dan pembaharuan data spasial.",
+          "Sumber data raster bergeometri peta yang langsung diubah menjadi data vektor 2D tanpa koreksi pergeseran relief.",
+          "Pengukuran luas persil tanah secara langsung pada satu lembar foto tunggal dengan ketelitian planimetrik konstan.",
+          "Pembuatan mosaik citra planimetrik skala seragam untuk tumpangsusun (overlay) langsung dengan layer batas administrasi."
+        ],
+        correct: 0, // A
+        explanation: "Dalam aplikasi GIS, fungsi utama foto udara berfokus pada pemanfaatan model stereoskopisnya, yaitu: (1) interpretasi kualitatif pada stereomodel, (2) ekstraksi fitur 3D pada alat stereoplotter, dan (3) pembuatan peta topografi berdasarkan stereomodel."
+      },
+      {
+        id: 23,
+        topic: "Fungsi Utama Ortofoto dalam Aplikasi GIS",
+        question: "Mengapa <strong>ortofoto</strong> menjadi pilihan utama sebagai peta dasar (<em>base map</em>) dalam Sistem Informasi Geografis (GIS) untuk keperluan digitasi fitur di layar (<em>on-screen digitizing</em>) dan pembaharuan data spasial?",
+        visual: null,
+        options: [
+          "Karena ortofoto menyimpan informasi paralaks stereoskopis yang memungkinkan ekstraksi garis kontur secara otomatis.",
+          "Karena ortofoto masih mempertahankan efek perspektif sentral sehingga fasad samping bangunan mudah didigitasi.",
+          "Karena ortofoto menggabungkan kekayaan visualisasi fotografi dengan akurasi geometri peta (skala seragam), serta merupakan data raster yang fleksibel untuk diubah menjadi data vektor.",
+          "Karena ortofoto merupakan produk primer mentah yang belum mengalami resampling sehingga nilai spektralnya tidak berubah.",
+          "Karena ortofoto tidak memerlukan sistem proyeksi koordinat untuk ditumpangsusunkan dengan layer data vektor lainnya."
+        ],
+        correct: 2, // C
+        explanation: "Fungsi utama ortofoto dalam aplikasi GIS adalah sebagai peta dasar (base map) utama, sarana digitasi fitur di layar (on-screen digitizing), dan pembaharuan data spasial karena ortofoto memadukan detail visualisasi fotografi dengan akurasi geometri peta, sekaligus menjadi data raster yang fleksibel diubah menjadi data vektor."
+      },
+      {
+        id: 24,
+        topic: "Integrasi Konsep Space Resection & Intersection",
+        question: "Dalam penjelasan geometri proses ortorektifikasi, disebutkan bahwa pengembalian nilai dari permukaan tanah (DTM) ke bidang ortofoto melibatkan prinsip <strong>space resection</strong> dan <strong>space intersection</strong>. Peran apa yang dijalankan oleh kedua proses tersebut dalam alur pembentukan ortofoto?",
+        visual: null,
+        options: [
+          "Menghilangkan bayangan bangunan secara otomatis dengan cara menggabungkan citra satelit resolusi menengah ke dalam foto udara.",
+          "Mengubah data vektor kontur menjadi grid raster DEM tanpa memerlukan parameter orientasi luar (EOP) kamera.",
+          "Menghitung panjang fokus kamera (f) secara berulang hingga besarnya relief displacement di tepi foto bernilai nol.",
+          "Memisahkan informasi ketinggian bangunan (DSM) dari ketinggian permukaan tanah (DTM) melalui teknik filtering morfologi.",
+          "Menentukan posisi dan orientasi foto serta koordinat 3D objek di permukaan tanah (melalui persamaan kolinearitas), untuk kemudian dibawa kembali secara tegak lurus ke bidang ortofoto."
+        ],
+        correct: 4, // E
+        explanation: "Dalam geometri ortorektifikasi, prosesnya memanfaatkan konsep space resection (penentuan posisi dan orientasi kamera saat pemotretan) dan space intersection (penentuan posisi koordinat 3D titik di permukaan tanah dari berkas sinar), sehingga koordinat 3D di permukaan tanah dapat ditentukan secara akurat dan dibawa kembali ke bidang ortofoto."
+      },
+      {
+        id: 25,
+        topic: "Sintesis Komprehensif Karakteristik Citra",
+        question: "Sebuah instansi tata ruang kota membutuhkan citra beresolusi tinggi untuk memetakan batas persil bangunan padat bertingkat secara akurat tepat di atas fondasinya tanpa ada jalan gang yang tertutup efek rebah bangunan (<em>occlusion</em>), serta langsung dapat didigitasi secara 2D di layar GIS. Berdasarkan seluruh materi karakteristik foto udara dan ortofoto, produk dan spesifikasi pemrosesan manakah yang paling tepat dipilih?",
+        visual: null,
+        options: [
+          "Foto udara vertikal tunggal dengan skala rerata (S_avg), karena memiliki detail fotografi tinggi dan waktu pemrosesan paling cepat.",
+          "True Orthophoto yang diproses menggunakan Digital Surface Model (DSM) dan pemotretan udara dengan overlap tinggi (80–90%) berbasis multi-ray photogrammetry.",
+          "Ortofoto konvensional yang diproses menggunakan Digital Terrain Model (DTM) dan foto udara dengan overlap standar 60%.",
+          "Pasangan foto udara stereoskopis (stereopair) yang diamati pada stereoplotter tanpa melalui proses backward projection.",
+          "Citra raw foto yang telah dilakukan rektifikasi polinomial 2D tanpa koreksi DEM agar garis-garis sejajar tetap tampak memusat."
+        ],
+        correct: 1, // B
+        explanation: "Untuk wilayah perkotaan padat bertingkat di mana batas atap harus tepat di atas fondasinya tanpa building lean dan tanpa occlusion (jalan gang tertutup bangunan), ortofoto konvensional berbasis DTM tidak memadai karena hanya mengoreksi elevasi tanah. Solusi yang tepat adalah True Orthophoto yang menggunakan DSM serta akuisisi pemotretan overlap tinggi (80–90%) dengan multi-ray photogrammetry."
+      }
+    ];
+
+    // =========================================================================
+    // STATE MANAJEMEN UJIAN & ANTI-CHEAT PROCTORING
+    // =========================================================================
+    const TOTAL_SECONDS = 60 * 60; // 1 Jam (3600 detik)
+    let remainingSeconds = TOTAL_SECONDS;
+    let timerInterval = null;
+    let quizActive = false;
+    let currentQuestionIndex = 0;
+    let userAnswers = new Array(QUIZ_QUESTIONS.length).fill(null);
+    let doubtFlags = new Array(QUIZ_QUESTIONS.length).fill(false);
+    let cheatLogs = [];
+    let lastCheatTimestamp = 0; // Debounce agar event ganda (blur + visibilitychange) tercatat rapi
+    let participantName = "";
+    let participantNim = "";
+    let startTimeEpoch = null;
+
+    // Elemen DOM Utama
+    const startScreen = document.getElementById("start-screen");
+    const quizScreen = document.getElementById("quiz-screen");
+    const resultScreen = document.getElementById("result-screen");
+    const cheatModal = document.getElementById("cheat-modal");
+    const submitModal = document.getElementById("submit-modal");
+
+    // =========================================================================
+    // AUDIO BEEP PERINGATAN (WEB AUDIO API TANPA URL EKSTERNAL)
+    // =========================================================================
+    function playWarningBeep() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sawtooth";
+        osc.frequency.setValueAtTime(520, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(280, ctx.currentTime + 0.35);
+        gain.gain.setValueAtTime(0.18, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.38);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.4);
+      } catch (e) {
+        // Abaikan jika browser memblokir autoplay audio
+      }
+    }
+
+    // =========================================================================
+    // FULLSCREEN & ANTI-CHEAT ENGINE
+    // =========================================================================
+    function requestSafeFullscreen() {
+      const elem = document.documentElement;
+      if (elem.requestFullscreen) {
+        elem.requestFullscreen().catch(() => {});
+      } else if (elem.webkitRequestFullscreen) {
+        elem.webkitRequestFullscreen();
+      }
+    }
+
+    function recordCheatViolation(reason) {
+      if (!quizActive) return;
+      const now = Date.now();
+      // Cegah duplikasi event dalam rentang 1.2 detik (misal blur & visibilitychange bersamaan)
+      if (now - lastCheatTimestamp < 1200) return;
+      lastCheatTimestamp = now;
+
+      const timeStr = new Date().toLocaleTimeString("id-ID", { hour12: false });
+      const violation = {
+        no: cheatLogs.length + 1,
+        time: timeStr,
+        questionNum: currentQuestionIndex + 1,
+        reason: reason
+      };
+      cheatLogs.push(violation);
+      playWarningBeep();
+
+      // Update UI Badge & Sidebar
+      const countBadge = document.getElementById("cheat-count-badge");
+      const cheatDot = document.getElementById("cheat-dot");
+      const sidebarStatus = document.getElementById("sidebar-cheat-status");
+      const sidebarList = document.getElementById("sidebar-cheat-list");
+
+      countBadge.textContent = cheatLogs.length;
+      countBadge.classList.remove("text-emerald-400");
+      countBadge.classList.add("text-rose-400");
+      cheatDot.classList.remove("bg-emerald-400");
+      cheatDot.classList.add("bg-rose-500");
+
+      sidebarStatus.textContent = `${cheatLogs.length} Pelanggaran`;
+      sidebarStatus.className = "text-[11px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700";
+
+      sidebarList.innerHTML = cheatLogs
+        .slice()
+        .reverse()
+        .map(
+          (item) => `
+          <div class="p-2 rounded-lg bg-rose-50 border border-rose-200 text-rose-800">
+            <div class="flex justify-between font-bold text-[11px]">
+              <span>#${item.no} • Soal ${item.questionNum}</span>
+              <span class="font-mono-code">${item.time}</span>
+            </div>
+            <div class="mt-0.5 text-[11px]">${item.reason}</div>
+          </div>
+        `
+        )
+        .join("");
+
+      // Tampilkan Modal Peringatan Tegas
+      document.getElementById("cheat-modal-reason").textContent = reason;
+      document.getElementById("cheat-modal-count").textContent = cheatLogs.length;
+      cheatModal.classList.remove("hidden");
+    }
+
+    // Event Listener Deteksi Kecurangan
+    document.addEventListener("visibilitychange", () => {
+      if (quizActive && document.hidden) {
+        recordCheatViolation("Meninggalkan tab ujian / berpindah ke tab atau aplikasi lain.");
+      }
+    });
+
+    window.addEventListener("blur", () => {
+      if (quizActive) {
+        recordCheatViolation("Kehilangan fokus layar ujian (membuka notifikasi, split-screen, atau jendela lain).");
+      }
+    });
+
+    document.addEventListener("fullscreenchange", () => {
+      if (quizActive && !document.fullscreenElement) {
+        recordCheatViolation("Keluar dari mode Layar Penuh (Fullscreen) sebelum ujian dikumpulkan.");
+      }
+    });
+
+    // Blokir klik kanan & shortcut berbahaya saat ujian berlangsung
+    document.addEventListener("contextmenu", (e) => {
+      if (quizActive) {
+        e.preventDefault();
+        recordCheatViolation("Mencoba membuka menu klik kanan pada halaman ujian.");
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (!quizActive) return;
+      const forbiddenKeys = ["F12", "PrintScreen"];
+      if (
+        forbiddenKeys.includes(e.key) ||
+        (e.ctrlKey && ["c", "v", "x", "u", "s", "p", "a"].includes(e.key.toLowerCase())) ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(e.key.toLowerCase()))
+      ) {
+        e.preventDefault();
+        recordCheatViolation(`Menekan tombol shortcut terlarang (${e.key.toUpperCase()}).`);
+      }
+    });
+
+    // =========================================================================
+    // LOGIKA TIMER 1 JAM (60:00)
+    // =========================================================================
+    function formatTime(secs) {
+      const m = Math.floor(secs / 60);
+      const s = secs % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function startTimer() {
+      const timerDisplay = document.getElementById("timer-display");
+      const timerBox = document.getElementById("timer-box");
+      timerDisplay.textContent = formatTime(remainingSeconds);
+
+      timerInterval = setInterval(() => {
+        remainingSeconds--;
+        timerDisplay.textContent = formatTime(remainingSeconds);
+
+        // Peringatan visual jika sisa waktu <= 5 menit
+        if (remainingSeconds <= 300) {
+          timerBox.classList.remove("bg-slate-800", "border-slate-700");
+          timerBox.classList.add("bg-rose-900", "border-rose-500", "animate-pulse");
+        }
+
+        if (remainingSeconds <= 0) {
+          clearInterval(timerInterval);
+          finishQuiz(true);
+        }
+      }, 1000);
+    }
+
+    // =========================================================================
+    // RENDER SOAL & NAVIGASI
+    // =========================================================================
+    function renderNavigationGrid() {
+      const grid = document.getElementById("nav-grid");
+      grid.innerHTML = QUIZ_QUESTIONS.map((q, idx) => {
+        const isCurrent = idx === currentQuestionIndex;
+        const isAnswered = userAnswers[idx] !== null;
+        const isDoubt = doubtFlags[idx];
+
+        let btnClass = "bg-slate-100 text-slate-700 border border-slate-300 hover:bg-slate-200";
+        if (isDoubt) {
+          btnClass = "bg-amber-400 text-slate-900 border border-amber-500 font-extrabold";
+        } else if (isAnswered) {
+          btnClass = "bg-emerald-600 text-white border border-emerald-700 font-bold";
+        }
+
+        if (isCurrent) {
+          btnClass += " ring-2 ring-blue-600 ring-offset-1";
+        }
+
+        return `
+          <button type="button" onclick="goToQuestion(${idx})"
+            class="h-9 rounded-xl text-xs font-semibold transition flex items-center justify-center cursor-pointer ${btnClass}">
+            ${idx + 1}
+          </button>
+        `;
+      }).join("");
+
+      const answeredCount = userAnswers.filter((a) => a !== null).length;
+      document.getElementById("progress-text").textContent = `${answeredCount} / ${QUIZ_QUESTIONS.length} Terjawab`;
+    }
+
+    function renderQuestion(index) {
+      currentQuestionIndex = index;
+      const q = QUIZ_QUESTIONS[index];
+      const letters = ["A", "B", "C", "D", "E"];
+
+      document.getElementById("q-number-badge").textContent = `Soal ${index + 1} / ${QUIZ_QUESTIONS.length}`;
+      document.getElementById("q-topic-badge").textContent = q.topic;
+      document.getElementById("q-text").innerHTML = q.question;
+      document.getElementById("chk-doubt").checked = doubtFlags[index];
+
+      // Visual SVG jika ada
+      const visualContainer = document.getElementById("q-visual-container");
+      const visualSvg = document.getElementById("q-visual-svg");
+      const visualCaption = document.getElementById("q-visual-caption");
+
+      if (q.visual) {
+        visualContainer.classList.remove("hidden");
+        visualSvg.innerHTML = q.visual.svg;
+        visualCaption.textContent = q.visual.caption;
+      } else {
+        visualContainer.classList.add("hidden");
+        visualSvg.innerHTML = "";
+        visualCaption.textContent = "";
+      }
+
+      // Render Opsi A-E
+      const optionsContainer = document.getElementById("q-options");
+      optionsContainer.innerHTML = q.options
+        .map((optText, optIdx) => {
+          const isSelected = userAnswers[index] === optIdx;
+          const cardClass = isSelected
+            ? "border-blue-600 bg-blue-50/80 ring-2 ring-blue-600/20"
+            : "border-slate-200 bg-white hover:border-blue-300 hover:bg-slate-50";
+          const badgeClass = isSelected
+            ? "bg-blue-700 text-white border-blue-700"
+            : "bg-slate-100 text-slate-700 border-slate-300";
+
+          return `
+            <button type="button" onclick="selectOption(${optIdx})"
+              class="w-full text-left p-4 rounded-xl border transition flex items-start gap-3.5 cursor-pointer ${cardClass}">
+              <span class="w-8 h-8 rounded-lg border flex items-center justify-center font-bold text-sm shrink-0 mt-0.5 ${badgeClass}">
+                ${letters[optIdx]}
+              </span>
+              <span class="text-sm sm:text-base text-slate-800 leading-relaxed">${optText}</span>
+            </button>
+          `;
+        })
+        .join("");
+
+      // Update status tombol prev/next
+      document.getElementById("btn-prev").disabled = index === 0;
+      const btnNext = document.getElementById("btn-next");
+      if (index === QUIZ_QUESTIONS.length - 1) {
+        btnNext.innerHTML = `<span>Selesai & Kumpulkan</span>`;
+        btnNext.classList.remove("bg-blue-700", "hover:bg-blue-800");
+        btnNext.classList.add("bg-emerald-600", "hover:bg-emerald-700");
+      } else {
+        btnNext.innerHTML = `
+          <span>Selanjutnya</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+          </svg>
+        `;
+        btnNext.classList.remove("bg-emerald-600", "hover:bg-emerald-700");
+        btnNext.classList.add("bg-blue-700", "hover:bg-blue-800");
+      }
+
+      renderNavigationGrid();
+    }
+
+    window.selectOption = function (optIdx) {
+      userAnswers[currentQuestionIndex] = optIdx;
+      renderQuestion(currentQuestionIndex);
+    };
+
+    window.goToQuestion = function (idx) {
+      renderQuestion(idx);
+    };
+
+    // =========================================================================
+    // SELESAI UJIAN & RENDER PEMBAHASAN LENGKAP
+    // =========================================================================
+    function finishQuiz(isTimeout = false) {
+      quizActive = false;
+      clearInterval(timerInterval);
+      cheatModal.classList.add("hidden");
+      submitModal.classList.add("hidden");
+
+      if (document.fullscreenElement && document.exitFullscreen) {
+        document.exitFullscreen().catch(() => {});
+      }
+
+      quizScreen.classList.add("hidden");
+      resultScreen.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+
+      // Hitung Skor
+      let correctCount = 0;
+      let wrongCount = 0;
+      let emptyCount = 0;
+
+      QUIZ_QUESTIONS.forEach((q, idx) => {
+        if (userAnswers[idx] === null) {
+          emptyCount++;
+        } else if (userAnswers[idx] === q.correct) {
+          correctCount++;
+        } else {
+          wrongCount++;
+        }
+      });
+
+      const finalScore = Math.round((correctCount / QUIZ_QUESTIONS.length) * 100);
+      const elapsedSecs = TOTAL_SECONDS - remainingSeconds;
+
+      document.getElementById("res-participant-info").textContent =
+        `Peserta: ${participantName} (${participantNim})${isTimeout ? " • Waktu Habis (Auto-Submit)" : ""}`;
+      document.getElementById("res-score").textContent = finalScore;
+      document.getElementById("res-correct").textContent = correctCount;
+      document.getElementById("res-wrong").textContent = wrongCount;
+      document.getElementById("res-empty").textContent = emptyCount;
+      document.getElementById("res-duration").textContent = formatTime(elapsedSecs);
+
+      // Render Laporan Integritas
+      const integrityBadge = document.getElementById("res-integrity-badge");
+      const cheatTbody = document.getElementById("res-cheat-tbody");
+
+      if (cheatLogs.length === 0) {
+        integrityBadge.textContent = "0 Pelanggaran (Integritas Terjaga)";
+        integrityBadge.className = "px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800";
+        cheatTbody.innerHTML = `
+          <tr>
+            <td colspan="4" class="py-4 px-4 text-center text-slate-500 italic">
+              Tidak ada pelanggaran perpindahan tab atau kehilangan fokus layar yang tercatat selama ujian berlangsung.
+            </td>
+          </tr>
+        `;
+      } else {
+        integrityBadge.textContent = `${cheatLogs.length} Pelanggaran Tercatat`;
+        integrityBadge.className = "px-3 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800";
+        cheatTbody.innerHTML = cheatLogs
+          .map(
+            (log) => `
+            <tr class="hover:bg-rose-50/40">
+              <td class="py-2.5 px-4 font-bold text-slate-700">${log.no}</td>
+              <td class="py-2.5 px-4 font-mono-code text-slate-600">${log.time}</td>
+              <td class="py-2.5 px-4 font-semibold text-slate-700">Soal #${log.questionNum}</td>
+              <td class="py-2.5 px-4 text-rose-700 font-medium">${log.reason}</td>
+            </tr>
+          `
+          )
+          .join("");
+      }
+
+      renderReviewCards("all");
+    }
+
+    function renderReviewCards(filterType) {
+      const container = document.getElementById("review-container");
+      const letters = ["A", "B", "C", "D", "E"];
+
+      const filtered = QUIZ_QUESTIONS.map((q, idx) => ({ q, idx })).filter(({ q, idx }) => {
+        const isCorrect = userAnswers[idx] === q.correct;
+        if (filterType === "correct") return isCorrect;
+        if (filterType === "wrong") return !isCorrect;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-slate-500 text-sm">
+            Tidak ada butir soal dalam kategori filter ini.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered
+        .map(({ q, idx }) => {
+          const userAns = userAnswers[idx];
+          const isCorrect = userAns === q.correct;
+          const statusBadge = isCorrect
+            ? `<span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">✓ Benar</span>`
+            : userAns === null
+            ? `<span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">! Tidak Dijawab</span>`
+            : `<span class="px-3 py-1 rounded-full bg-rose-100 text-rose-800 text-xs font-bold">✕ Salah</span>`;
+
+          const optionsHtml = q.options
+            .map((opt, optIdx) => {
+              let style = "border-slate-200 bg-slate-50/60 text-slate-700";
+              let tag = "";
+              if (optIdx === q.correct) {
+                style = "border-emerald-500 bg-emerald-50 text-emerald-950 font-semibold";
+                tag = `<span class="ml-auto text-[11px] font-extrabold text-emerald-700 bg-emerald-200/70 px-2 py-0.5 rounded">Kunci Jawaban</span>`;
+              } else if (optIdx === userAns && userAns !== q.correct) {
+                style = "border-rose-400 bg-rose-50 text-rose-950";
+                tag = `<span class="ml-auto text-[11px] font-extrabold text-rose-700 bg-rose-200/70 px-2 py-0.5 rounded">Pilihan Anda</span>`;
+              }
+              return `
+                <div class="p-3 rounded-xl border text-xs sm:text-sm flex items-start gap-2.5 ${style}">
+                  <span class="font-bold shrink-0">${letters[optIdx]}.</span>
+                  <span>${opt}</span>
+                  ${tag}
+                </div>
+              `;
+            })
+            .join("");
+
+          const visualHtml = q.visual
+            ? `
+              <div class="rounded-xl border border-slate-200 bg-slate-50 p-3.5 flex flex-col items-center">
+                <div class="w-full max-w-xl">${q.visual.svg}</div>
+                <p class="mt-2 text-xs font-semibold text-slate-600 text-center">${q.visual.caption}</p>
+              </div>
+            `
+            : "";
+
+          return `
+            <article class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-7 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+                <div class="flex items-center gap-2">
+                  <span class="px-3 py-1 rounded-lg bg-slate-900 text-white text-xs font-bold">Soal #${idx + 1}</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-xs font-semibold">${q.topic}</span>
+                </div>
+                ${statusBadge}
+              </div>
+
+              <div class="text-slate-900 text-sm sm:text-base font-medium leading-relaxed">${q.question}</div>
+
+              ${visualHtml}
+
+              <div class="space-y-2">${optionsHtml}</div>
+
+              <div class="p-4 rounded-xl bg-blue-50/80 border border-blue-200 space-y-1.5">
+                <div class="text-xs font-extrabold text-blue-900 uppercase tracking-wide">
+                  Pembahasan Sesuai Materi Fotogrametri II:
+                </div>
+                <p class="text-xs sm:text-sm text-blue-950 leading-relaxed">${q.explanation}</p>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    // =========================================================================
+    // EVENT HANDLERS TOMBOL INTERAKSI
+    // =========================================================================
+    document.getElementById("btn-start-quiz").addEventListener("click", () => {
+      const namaVal = document.getElementById("input-nama").value.trim();
+      const nimVal = document.getElementById("input-nim").value.trim();
+      const errorBox = document.getElementById("start-error");
+
+      if (!namaVal || !nimVal) {
+        errorBox.classList.remove("hidden");
+        return;
+      }
+
+      errorBox.classList.add("hidden");
+      participantName = namaVal;
+      participantNim = nimVal;
+
+      document.getElementById("header-participant").textContent = `Peserta: ${participantName} (${participantNim})`;
+
+      startScreen.classList.add("hidden");
+      quizScreen.classList.remove("hidden");
+
+      quizActive = true;
+      startTimeEpoch = Date.now();
+      requestSafeFullscreen();
+      startTimer();
+      renderQuestion(0);
+    });
+
+    document.getElementById("btn-prev").addEventListener("click", () => {
+      if (currentQuestionIndex > 0) {
+        renderQuestion(currentQuestionIndex - 1);
+      }
+    });
+
+    document.getElementById("btn-next").addEventListener("click", () => {
+      if (currentQuestionIndex < QUIZ_QUESTIONS.length - 1) {
+        renderQuestion(currentQuestionIndex + 1);
+      } else {
+        openSubmitConfirmation();
+      }
+    });
+
+    document.getElementById("btn-clear-answer").addEventListener("click", () => {
+      userAnswers[currentQuestionIndex] = null;
+      renderQuestion(currentQuestionIndex);
+    });
+
+    document.getElementById("chk-doubt").addEventListener("change", (e) => {
+      doubtFlags[currentQuestionIndex] = e.target.checked;
+      renderNavigationGrid();
+    });
+
+    document.getElementById("btn-relock-fs").addEventListener("click", () => {
+      requestSafeFullscreen();
+    });
+
+    document.getElementById("btn-ack-cheat").addEventListener("click", () => {
+      cheatModal.classList.add("hidden");
+      requestSafeFullscreen();
+    });
+
+    function openSubmitConfirmation() {
+      const unanswered = userAnswers.filter((a) => a === null).length;
+      const summaryEl = document.getElementById("submit-modal-summary");
+      if (unanswered > 0) {
+        summaryEl.innerHTML = `Masih terdapat <strong class="text-rose-600">${unanswered} soal yang belum dijawab</strong> dari total 25 soal. Setelah dikumpulkan, Anda tidak dapat mengubah jawaban lagi. Yakin ingin mengumpulkan?`;
+      } else {
+        summaryEl.innerHTML = `Seluruh <strong>25 soal</strong> telah terjawab. Setelah dikumpulkan, ujian akan berakhir dan hasil beserta pembahasan lengkap akan ditampilkan.`;
+      }
+      submitModal.classList.remove("hidden");
+    }
+
+    document.getElementById("btn-open-submit").addEventListener("click", openSubmitConfirmation);
+    document.getElementById("btn-cancel-submit").addEventListener("click", () => {
+      submitModal.classList.add("hidden");
+    });
+    document.getElementById("btn-confirm-submit").addEventListener("click", () => {
+      finishQuiz(false);
+    });
+
+    // Filter Pembahasan
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach((b) => {
+          b.classList.remove("bg-blue-700", "text-white");
+          b.classList.add("bg-slate-100", "text-slate-700");
+        });
+        btn.classList.remove("bg-slate-100", "text-slate-700");
+        btn.classList.add("bg-blue-700", "text-white");
+        renderReviewCards(btn.dataset.filter);
+      });
+    });
+
+    // Ulangi Ujian
+    document.getElementById("btn-restart").addEventListener("click", () => {
+      remainingSeconds = TOTAL_SECONDS;
+      currentQuestionIndex = 0;
+      userAnswers = new Array(QUIZ_QUESTIONS.length).fill(null);
+      doubtFlags = new Array(QUIZ_QUESTIONS.length).fill(false);
+      cheatLogs = [];
+      lastCheatTimestamp = 0;
+
+      document.getElementById("cheat-count-badge").textContent = "0";
+      document.getElementById("cheat-count-badge").className = "font-mono-code font-bold text-emerald-400";
+      document.getElementById("cheat-dot").className = "w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse";
+      document.getElementById("sidebar-cheat-status").textContent = "Aman";
+      document.getElementById("sidebar-cheat-status").className = "text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800";
+      document.getElementById("sidebar-cheat-list").innerHTML = `<p class="italic">Belum ada aktivitas mencurigakan terdeteksi.</p>`;
+      document.getElementById("timer-box").className = "flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-slate-800 border border-slate-700";
+
+      resultScreen.classList.add("hidden");
+      startScreen.classList.remove("hidden");
+    });
+  </script>
+</body>
+</html>
